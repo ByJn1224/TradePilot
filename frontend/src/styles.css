@@ -1300,3 +1300,25 @@ dialog.mail-dlg { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh 
 .mp-img { padding: 6px 16px 16px; }
 .mp-img p { margin: 8px 0 6px; font-weight: 700; font-size: 13.5px; }
 .mp-img img { display: block; width: 100%; max-width: 560px; border: 1px solid var(--line-strong); border-radius: 6px; }
+
+/* 12-14 홈을 스크롤 없이 한 화면에: 화면 높이(vh)에 맞춰 여백·글자·카드 높이를 줄인다 */
+.home { min-height: 100%; padding: clamp(40px, 7.6vh, 76px) 28px clamp(8px, 2.6vh, 40px); gap: clamp(12px, 3vh, 48px); align-content: center; }
+.home-hero { gap: clamp(8px, 1.6vh, 18px); }
+.home-hero h1 { font-size: clamp(26px, min(4.8vw, 6vh), 56px); }
+.home-hero p { font-size: clamp(14px, 2.1vh, 16.5px); }
+.home-cta { margin-top: clamp(2px, 1vh, 10px); }
+.home-cta .btn { padding: clamp(9px, 1.5vh, 13px) 24px; }
+.home-flow { margin-top: clamp(0px, 1vh, 14px); }
+.home-fc { padding: clamp(12px, 2.2vh, 20px) 18px clamp(10px, 1.8vh, 16px); gap: clamp(4px, 0.9vh, 8px); }
+.home-fc .fi { width: clamp(28px, 4.4vh, 36px); height: clamp(28px, 4.4vh, 36px); }
+.home-fc h3 { margin-top: clamp(0px, 0.6vh, 6px); }
+.home-fc .fx { margin-top: clamp(2px, 0.9vh, 8px); min-height: clamp(56px, 9vh, 86px); padding: clamp(8px, 1.4vh, 12px); }
+.fx-read .fx { gap: clamp(5px, 1.1vh, 10px); padding-top: clamp(20px, 2.8vh, 24px); }
+@media (max-height: 660px) {   /* 노트북처럼 낮은 화면: 카드 글줄·배지를 조금 더 줄임 */
+  .home-badge { padding-top: 3px; padding-bottom: 3px; font-size: 12px; }
+  .home-fc p { font-size: 12.5px; line-height: 1.5; }
+  .home-fc h3 { font-size: 14px; }
+  .fx-read .rd { min-height: 16px; }
+  .home-fc { padding-top: 12px; padding-bottom: 10px; }
+  .home-hero { gap: 8px; }
+}
