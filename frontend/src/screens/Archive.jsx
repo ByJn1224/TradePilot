@@ -124,7 +124,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
     <div className={root + " ar-empty"}>
       <div className="card ar-empty-card"><span className="ar-empty-ic"><Ic n="doc" /></span><h2>아직 보관한 문서가 없어요</h2>
         <p>시연 문서를 분석하면 여기에 저장돼요. 체크리스트에서 한 일과 남은 일도 함께 남아요.<br />실제 회사 문서는 저장하지 않아요.</p>
-        <button className="btn btn-primary" onClick={onUpload}><Ic n="upload" />문서 불러오기</button></div>
+        <button className="btn btn-primary" onClick={onUpload}><Ic n="upload" />무역 문서 불러오기</button></div>
     </div>
   );
 

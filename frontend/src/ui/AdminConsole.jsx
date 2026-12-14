@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import * as api from "../api/client.js";
 
-const SCR = [["home", "홈"], ["upload", "문서 불러오기"], ["archive", "무역 문서 보관함"]];
+const SCR = [["home", "홈"], ["upload", "무역 문서 불러오기"], ["archive", "무역 문서 보관함"]];
 const HOME = [["a", "A 소개+현황"], ["b", "B 소개+특징"]];
 const LOOK = [["1", "1 기존"], ["2", "2 홈과 통일"]];
 const SCN = [["inv", "정상 송장"], ["err", "금액 오류 송장"], ["cond", "조건 모순 송장"], ["po", "발주서"]];

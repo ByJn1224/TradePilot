@@ -72,7 +72,7 @@ export default function App() {
     tick();
     return () => { stop = true; clearTimeout(t); };
   }, [watchHealth]);
-  useEffect(() => { if (upOpen) document.title = "문서 불러오기 · TradePilot"; else if (scr === "home") document.title = "TradePilot · AI 무역 문서 비서"; }, [upOpen, scr]);
+  useEffect(() => { if (upOpen) document.title = "무역 문서 불러오기 · TradePilot"; else if (scr === "home") document.title = "TradePilot · AI 무역 문서 비서"; }, [upOpen, scr]);
   /* 팝업: Esc로 닫고, 뒤 화면은 스크롤하지 않는다 */
   useEffect(() => {
     if (!upOpen) return;
@@ -213,7 +213,7 @@ export default function App() {
               <span className="sep" /><b className="bd-file" title={view.file}>{view.file}</b><span className="pill pill-accent">{view.docBadge}</span>
             </>}</div>
             <nav className="bar-nav" aria-label="메뉴">
-              <button className="btn btn-ghost btn-sm" aria-current={upOpen ? "page" : undefined} onClick={openUpload} title="새 문서를 올려 분석해요"><Ic n="upload" /><span>문서 불러오기</span></button>
+              <button className="btn btn-ghost btn-sm" aria-current={upOpen ? "page" : undefined} onClick={openUpload} title="새 문서를 올려 분석해요"><Ic n="upload" /><span>무역 문서 불러오기</span></button>
               <button className="btn btn-ghost btn-sm" aria-current={scr === "archive" && !upOpen ? "page" : undefined} onClick={() => goArchive()} title="분석한 문서와 남은 할 일을 봐요">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><rect x="2" y="3" width="12" height="3.2" rx="1" /><path d="M3 6.2v6.3a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6.2" /><path d="M6.5 9h3" strokeLinecap="round" /></svg>
                 <span>무역 문서 보관함</span>{openN > 0 && <span className="bar-n" aria-label={`남은 할 일 ${openN}개`}>{openN}</span>}</button>
@@ -234,7 +234,7 @@ export default function App() {
       </section>
       {upOpen && (
         <div className="up-back" onMouseDown={(e) => { if (e.target === e.currentTarget && !starting) setUpOpen(false); }}>
-          <div className="up-modal" role="dialog" aria-modal="true" aria-label="문서 불러오기">
+          <div className="up-modal" role="dialog" aria-modal="true" aria-label="무역 문서 불러오기">
             <button className="up-x" onClick={() => setUpOpen(false)} disabled={starting} aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
             <Upload health={healthForce || health.state} file={file} fileErr={fileErr} onPick={pick} onStart={() => start()} starting={starting} />
           </div>

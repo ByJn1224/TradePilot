@@ -33,7 +33,7 @@ function Hero({ onUpload, onArchive }) {
       <h1>영문 무역 문서, 한눈에<br /><span className="grad">AI 해설부터 할 일까지</span></h1>
       <p>AI가 송장·발주서를 읽고 금액을 검산해 해설과 할 일까지 정리</p>
       <div className="home-cta">
-        <button className="btn home-go" onClick={onUpload}><Ic n="upload" />문서 불러오기</button>
+        <button className="btn home-go" onClick={onUpload}><Ic n="upload" />무역 문서 불러오기</button>
         <button className="btn home-go" onClick={onArchive}>무역 문서 보관함</button>
       </div>
       <ol className="home-flow" aria-label="사용 순서">
@@ -86,7 +86,7 @@ function Status({ today, onOpen, onArchive, onUpload }) {
               : r.dday != null ? <span className={"pill " + (r.dday <= 7 ? "pill-warn" : "pill-mute")}>{dText(r.dday)}</span> : <span />}
             <span className="go"><Ic n="arrow" /></span>
           </button>))
-          : <div className="home-empty">아직 분석한 문서가 없어요. <button className="btn btn-text btn-sm" onClick={onUpload}>첫 문서 불러오기</button></div>}
+          : <div className="home-empty">아직 분석한 문서가 없어요. <button className="btn btn-text btn-sm" onClick={onUpload}>첫 무역 문서 불러오기</button></div>}
       </div>
     </section>
   );
