@@ -993,6 +993,7 @@ body.is-resizing iframe, body.is-resizing img { pointer-events: none; }
 .ar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ar-ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
 .ar-ic svg { width: 17px; height: 17px; }
+.ar-ic.k-po { background: #e6f6f4; color: #0f8a7e; }   /* 발주서: 청록, 송장: 기본 파랑 */
 .ar-main { min-width: 0; display: grid; gap: 4px; }
 .ar-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ar-t b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -1214,6 +1215,7 @@ body.modal-on { overflow: hidden; }
 .look2 .ar-stat[aria-pressed="true"] { background: rgba(255,255,255,.92); box-shadow: 0 0 0 2px #6d73f5, 0 16px 36px rgba(79,99,240,.18); }
 .look2 .ar-tools { border-bottom-color: rgba(15,23,42,.06); }
 .look2 .ar-ic { background: linear-gradient(135deg, #4f6bff, #8b5cf6); color: #fff; box-shadow: 0 4px 12px rgba(99,102,241,.25); }
+.look2 .ar-ic.k-po { background: linear-gradient(135deg, #0ea5a0, #22b67a); box-shadow: 0 4px 12px rgba(16,160,140,.25); }
 .look2 .ar-row:hover { background: rgba(63,91,217,.04); }
 .look2 .ar-pager button { border-radius: 50%; }
 /* 오류 화면: 큰 아이콘을 그라데이션 원으로 */

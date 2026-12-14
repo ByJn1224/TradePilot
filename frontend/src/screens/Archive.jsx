@@ -1,5 +1,6 @@
 /* S5 문서 보관함 (hbj 12.04) — 설계: members/hbj/ux/문서보관함_설계.md
- * 두 보기: 문서 목록 | 남은 할 일(모든 문서의 안 한 일, 기한 순). 체크하면 바로 저장.
+ * 네 보기 (12-14): 문서(남은 할 일이 있는 문서) | 완료한 문서(할 일을 모두 마친 문서) | 남은 할 일 | 완료한 일. 체크하면 바로 저장.
+ * 문서 줄 아이콘은 종류별: 송장은 영수증, 발주서는 장바구니.
  */
 import { useEffect, useMemo, useState } from "react";
 import { Ic } from "../ui/icons.jsx";
@@ -54,11 +55,10 @@ export function summarize(doc, today) {
 export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }) {
   const root = "ar" + (look === "2" ? " ar-v2" : "");   // 스타일 1(기존) | 2(홈과 통일), 관리자 콘솔에서 바꿈
   const [docs, setDocs] = useState(null);
-  const [mode, setMode] = useState("docs");          // docs | tasks
+  const [mode, setMode] = useState("docs");          // docs | ddone(완료한 문서) | tasks | tdone(완료한 일)
   const [q, setQ] = useState("");
   const [flt, setFlt] = useState(initFlt || "all");             // 문서: all | open | soon | issue (위 요약 카드로 고름)
   const [sort, setSort] = useState(initFlt === "soon" ? "due" : "recent");        // recent | due
-  const [showDone, setShowDone] = useState(false);
   const [pg, setPg] = useState({});                  // 묶음별 쪽 번호 { late: 0, ... }
   const [dpg, setDpg] = useState(0);                 // 문서 목록 쪽 번호
 
@@ -69,8 +69,8 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
     return onArchiveChange(load);
   }, []);
 
-  useEffect(() => setPg({}), [q, showDone]);   // 거르기가 바뀌면 첫 쪽부터
-  useEffect(() => setDpg(0), [flt, q, sort]);
+  useEffect(() => setPg({}), [q, mode]);   // 거르기가 바뀌면 첫 쪽부터
+  useEffect(() => setDpg(0), [flt, q, sort, mode]);
 
   const rows = useMemo(() => (docs || []).map((d) => { try { return summarize(d, today); } catch { return null; } }).filter(Boolean), [docs, today]);
   const ql = q.trim().toLowerCase();
@@ -81,24 +81,27 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
   const soonN = openTodos.filter((t) => t.dday != null && t.dday <= 7).length;
   const issueDocs = rows.filter((r) => r.issueN > 0).length;
   const docCauses = causeText(causeList(rows.flatMap((r) => r.causes.map((c) => ({ cause: c.l, sev: c.sev })))), 2);   // 원인별 문서 수
-  const openDocs = rows.filter((r) => r.open > 0).length;
+  const openRows = rows.filter((r) => r.open > 0), doneRows = rows.filter((r) => r.open === 0);
+  const openDocs = openRows.length;
+  const doneTodos = allTodos.filter((t) => t.done);
 
   const soonDoc = (r) => r.todos.some((t) => !t.done && t.dday != null && t.dday <= 7);
   const FLT = { open: ["남은 할 일이 있는 문서", (r) => r.open > 0], soon: ["기한 7일 이내 문서", soonDoc], issue: ["검산 오류·주의 문서", (r) => r.issueN > 0] };
   const pick = (f) => { setMode("docs"); setFlt((cur) => (cur === f ? "all" : f)); if (f === "soon") setSort("due"); };
 
-  let list = rows.filter(match).filter((r) => flt === "all" || FLT[flt][1](r));
+  // 문서 탭은 남은 할 일이 있는 문서, 완료한 문서 탭은 할 일을 모두 마친 문서. 위 요약 카드로 거르면 문서 탭에서 전체 문서를 거른다
+  let list = (mode === "ddone" ? doneRows : flt === "all" ? openRows : rows).filter(match).filter((r) => mode === "ddone" || flt === "all" || FLT[flt][1](r));
   if (sort === "due") list = [...list].sort((a, b) => (a.dday ?? 1e9) - (b.dday ?? 1e9));
   const dPages = Math.ceil(list.length / PER), dCur = Math.max(0, Math.min(dpg, dPages - 1));
   const shown = list.slice(dCur * PER, dCur * PER + PER);
 
-  const tasks = (showDone ? allTodos : openTodos)
+  const tasks = (mode === "tdone" ? doneTodos : openTodos)
     .filter((t) => !ql || [t.t, t.fileName].some((s) => s.toLowerCase().includes(ql)))
     .sort((a, b) => (a.dday ?? 1e9) - (b.dday ?? 1e9));
 
   const toggle = async (t, on) => {
     await setChecked(t.docId, t.seq, on);
-    if (on) toast("한 일로 표시했어요");
+    toast(on ? "완료한 일로 옮겼어요" : "남은 할 일로 되돌렸어요");
   };
   const clearAll = async () => {
     if (!window.confirm(`문서 보관함을 모두 비울까요?\n문서 ${rows.length}건의 결과·원문·체크 기록이 지워지고 되돌릴 수 없어요.`)) return;
@@ -126,7 +129,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
         <div><h2>문서 보관함</h2><p className="ar-sub">분석한 문서 {rows.length}건 · 남은 할 일 {openTodos.length}개 <span className="ar-local" title="시연 문서만 사내 서버 보관함에 저장돼요. 실제 회사 문서는 저장하지 않아요">시연 문서만 · 사내 서버 보관함</span>
           <button className="btn btn-text btn-sm ar-clear" onClick={clearAll}><Ic n="trash" />보관함 비우기</button></p></div>
         <label className="ar-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === "docs" ? "파일 이름 · 번호 · 거래처 검색" : "할 일 · 파일 이름 검색"} aria-label="검색" /></label>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === "docs" || mode === "ddone" ? "파일 이름 · 번호 · 거래처 검색" : "할 일 · 파일 이름 검색"} aria-label="검색" /></label>
       </div>
 
       <div className="ar-stats">
@@ -139,14 +142,14 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
       </div>
 
       <nav className="rnav ar-nav" role="tablist" aria-label="보관함 보기">
-        {[["docs", "문서", rows.length], ["tasks", "남은 할 일", openTodos.length]].map(([id, name, n]) => (
+        {[["docs", "문서", openRows.length], ["ddone", "완료한 문서", doneRows.length], ["tasks", "남은 할 일", openTodos.length], ["tdone", "완료한 일", doneTodos.length]].map(([id, name, n]) => (
           <button key={id} role="tab" aria-selected={mode === id} onClick={() => setMode(id)}>{name}<span className="n">{n}</span></button>))}
       </nav>
 
-      {mode === "docs" ? (
+      {mode === "docs" || mode === "ddone" ? (
         <section className="card ar-list">
           <div className="ar-tools">
-            <span className="ar-filter">{flt === "all" ? <>전체 문서 <b>{list.length}</b>건</>
+            <span className="ar-filter">{mode === "ddone" ? <>할 일을 모두 마친 문서 <b>{list.length}</b>건</> : flt === "all" ? <>할 일이 남은 문서 <b>{list.length}</b>건</>
               : <><span className="pill pill-accent">{FLT[flt][0]}</span><b>{list.length}</b>건<button className="btn btn-text btn-sm" onClick={() => setFlt("all")}>전체 보기</button></>}</span>
             <span className="ar-tr">
               <span className="seg">{[["recent", "최근 분석순"], ["due", "기한 가까운순"]].map(([s, l]) => <button key={s} aria-pressed={sort === s} onClick={() => setSort(s)}>{l}</button>)}</span>
@@ -157,7 +160,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
             const pct = r.todos.length ? ((r.todos.length - r.open) / r.todos.length) * 100 : 0;
             return (
               <div key={r.id} className="ar-row" role="button" tabIndex={0} onClick={() => onOpen(r.id)} onKeyDown={(e) => { if (e.key === "Enter") onOpen(r.id); }}>
-                <span className="ar-ic"><Ic n="doc" /></span>
+                <span className={"ar-ic " + (r.kind === "po" ? "k-po" : "k-inv")} title={r.badge} aria-label={r.badge}><Ic n={r.kind === "po" ? "po" : "invoice"} /></span>
                 <div className="ar-main">
                   <div className="ar-t"><b title={r.fileName}>{r.fileName}</b><span className="pill pill-accent">{r.badge}</span>{r.party && <span className="ar-party">{r.party}</span>}</div>
                   <div className="ar-m">
@@ -175,15 +178,12 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
                 <button className="ar-del" onClick={(e) => { e.stopPropagation(); del(r); }} aria-label={`${r.fileName} 지우기`} title="보관함에서 지우기"><Ic n="trash" /></button>
               </div>
             );
-          }) : <div className="empty-row ar-none">조건에 맞는 문서가 없어요</div>}
+          }) : <div className="empty-row ar-none">{mode === "ddone" ? "할 일을 모두 마친 문서가 아직 없어요" : ql || flt !== "all" ? "조건에 맞는 문서가 없어요" : "할 일이 남은 문서가 없어요. 모두 끝냈어요"}</div>}
         </section>
       ) : (
         <section className="card ar-list" id="sec-todo">
-          <div className="ar-tools">
-            <label className="ar-done"><input type="checkbox" className="cb" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />완료한 일도 보기</label>
-          </div>
-          {tasks.length ? BUCKETS.map(([b, name]) => {
-            const all = tasks.filter((t) => bucketOf(t) === b);
+          {tasks.length ? (mode === "tdone" ? [["done", "완료한 일"]] : BUCKETS).map(([b, name]) => {
+            const all = mode === "tdone" ? tasks : tasks.filter((t) => bucketOf(t) === b);
             if (!all.length) return null;
             const pages = Math.ceil(all.length / PER), cur = Math.min(pg[b] || 0, pages - 1);
             const g = all.slice(cur * PER, cur * PER + PER);
@@ -206,7 +206,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
                 ))}
               </div>
             );
-          }) : <div className="empty-row ar-none">{openTodos.length || showDone ? "조건에 맞는 할 일이 없어요" : "남은 할 일이 없어요. 모두 끝냈어요"}</div>}
+          }) : <div className="empty-row ar-none">{ql ? "조건에 맞는 할 일이 없어요" : mode === "tdone" ? "완료한 일이 아직 없어요. 남은 할 일에서 체크하면 여기로 옮겨져요" : "남은 할 일이 없어요. 모두 끝냈어요"}</div>}
         </section>
       )}
     </div>
