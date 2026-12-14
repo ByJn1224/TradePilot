@@ -219,8 +219,7 @@ export default function App() {
                 <span>문서 보관함</span>{openN > 0 && <span className="bar-n" aria-label={`남은 할 일 ${openN}개`}>{openN}</span>}</button>
               <button className="btn btn-ghost btn-sm bd-print" onClick={() => window.print()} disabled={scr !== "result"} title={scr === "result" ? "인쇄하거나 PDF로 저장" : "결과 화면에서 쓸 수 있어요"}><Ic n="print" /><span>인쇄·PDF</span></button>
             </nav>
-            <button className="btn btn-text btn-sm bar-help" data-help><Ic n="help" /><span>도움말</span></button>
-            <span className="secure" title="문서는 사내 서버에서 처리해요. 할 일의 송금 요청 메일에서 [전송]을 누를 때만 메일로 내용이 나가요."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>사내 서버에서만 처리<span className="long">&nbsp;· 메일은 [전송] 때만</span></span>
+            <button className="btn btn-text btn-sm bar-help" data-help aria-label="도움말" title="도움말"><Ic n="help" /></button>
           </header>}
           <main className={"app-main scr-" + scr} aria-live="polite">
             {scr === "home" && <Home variant={homeVar} today={today} onUpload={openUpload} onArchive={goArchive} onOpen={openSaved} onHome={goHome} />}

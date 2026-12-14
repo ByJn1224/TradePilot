@@ -843,7 +843,7 @@ body:not(.demo-on) .demo { display: none; }
 
 /* 앱 막대: 인쇄·도움말 */
 .bar-doc .bd-print svg { width: 14px; height: 14px; }
-.bar-help { margin-left: auto; margin-right: 6px; }
+.bar-help { margin-left: auto; margin-right: 0; }
 .bar-help svg { width: 15px; height: 15px; }
 .app-bar .bar-help + .secure { margin-left: 0; }
 @media (max-width: 1100px) { .bar-doc .bd-print span { display: none; } }
