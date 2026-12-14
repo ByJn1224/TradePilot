@@ -31,7 +31,7 @@ function Hero({ onUpload, onArchive }) {
     <section className="home-hero">
       <span className="home-badge"><span className="home-spark"><Ic n="spark" /></span>AI 무역 서류 비서<i />사내 서버에서만 처리</span>
       <h1>영문 무역 서류, <span className="grad">한눈에 AI가 한글로</span></h1>
-      <p>영문 송장·발주서를 AI가 읽고 거래정보 표, 쉬운 해설, 체크리스트를 30초 안에 만들어요.<br />금액은 자동으로 검산해서 틀린 곳부터 알려 드려요.</p>
+      <p>AI가 송장·발주서를 읽고 금액을 검산해 해설과 할 일까지 정리해요.</p>
       <div className="home-cta">
         <button className="btn home-go" onClick={onUpload}><Ic n="upload" />문서 불러오기</button>
         <button className="btn home-go" onClick={onArchive}>문서 보관함</button>
