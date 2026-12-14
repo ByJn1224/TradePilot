@@ -167,7 +167,8 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
               <div key={r.id} className="ar-row" role="button" tabIndex={0} onClick={() => onOpen(r.id)} onKeyDown={(e) => { if (e.key === "Enter") onOpen(r.id); }}>
                 <span className={"ar-ic " + (r.kind === "po" ? "k-po" : "k-inv")} title={r.badge}><b>{r.badge}</b></span>
                 <div className="ar-main">
-                  <div className="ar-t"><b title={r.fileName}>{r.fileName}</b>{r.party && <span className="ar-party">{r.party}</span>}</div>
+                  {/* 12-14: 거래처 이름을 앞에 굵게, 파일 이름은 뒤에 흐리게 (거래처가 없으면 파일 이름만 굵게) */}
+                  <div className="ar-t">{r.party ? <><b title={r.party}>{r.party}</b><span className="ar-party" title={r.fileName}>{r.fileName}</span></> : <b title={r.fileName}>{r.fileName}</b>}</div>
                   <div className="ar-m">
                     <span className={"num" + (r.totalBad ? " bad" : "")}>{money(r.total)} {r.currency}</span>
                     <span className="dot" />{r.keyLabel} <span className="num">{r.keyValue}</span>
