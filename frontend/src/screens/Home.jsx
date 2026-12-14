@@ -37,9 +37,10 @@ function Hero({ onUpload, onArchive }) {
         <button className="btn home-go" onClick={onArchive}>문서 보관함</button>
       </div>
       <ol className="home-flow" aria-label="사용 순서">
-        <li><b>1</b>문서 불러오기</li><li aria-hidden="true" className="fl-ar" />
-        <li><b>2</b>AI 분석 약 30초</li><li aria-hidden="true" className="fl-ar" />
-        <li><b>3</b>결과·할 일 확인</li>
+        <li><b>1</b>서류 올리기</li><li aria-hidden="true" className="fl-ar" />
+        <li><b>2</b>AI 분석</li><li aria-hidden="true" className="fl-ar" />
+        <li><b>3</b>해설·할 일 확인</li><li aria-hidden="true" className="fl-ar" />
+        <li><b>4</b>보관함에서 관리</li>
       </ol>
     </section>
   );
