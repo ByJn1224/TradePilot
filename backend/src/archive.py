@@ -35,6 +35,23 @@ DEMO_SHA256 = {
     "0233db00d4caeecbad50013e908dfb6c093d9f8a576068295e80c259b245a716": "INV-26-1204_rev_스캔.jpg",
     "a4bbf2d3f392b2670e332067a461730a91f0f4a355e31d10a5d7f7a703556aaf": "PO-GBR-26-0457_사진.jpg",
     "9b6251b45f2fec5093932a4254706cde5a4c40651184cb70c51887e7f3b8aed6": "PO-GBR-26-0457_스캔.jpg",
+    # 회사가 다양한 시연 문서 16건 (12-14 hbj, company_docs_v2_en에서 회사마다 1건, 날짜를 2026-12 기준으로 옮김. members/hbj/demo_docs/variety_1214)
+    "6d12f2fd76d7ebb1eca6e8639ea7f9a9066fc72e2beec894e908383d9c16deb1": "INV_boreal-wholesale-ltd_978b57.pdf",
+    "28fc9013f58642e052ddba5fce6f66fbc45df974bba9086a1d1d272ec8b2db0c": "INV_cobalt-wholesale-ltd_998ca4.pdf",
+    "c9256a28e6388126653b038f1534ae5a813658b7b7a78ee35492a6070c3514de": "INV_granite-merchants-llc_3ad286.pdf",
+    "9fd53170fc6e9abc13b380e560a36e825234be85b3728fb41e8b4c40aafec631": "INV_iris-distribution-inc_323706.pdf",
+    "53c0bfc8e0b75574d27583577979efec7cffe7fdfe2429440b0d6fa0b10014ba": "INV_quarry-foods-plc_41bb07.pdf",
+    "df9ea3a9a9529927422912bbf2ece76504c932d4e204b0d80a8a156253b6c9fc": "INV_atlas-cycles-plc_4d949c.pdf",
+    "fc677234a728dc14fe91654cff56eecc8707f85c327f7ad1bf8666c603e5a334": "INV_harbor-velo-co_ca0d83.pdf",
+    "9cdfbaa32e455053bbca2808bbb72a95a58fcff5d67ed5590b5cc00e2b276a06": "INV_iris-wheelworks-llc_5d5a37.pdf",
+    "eb77f9e3e8d617cd3567460792a653c34549526b2dff122414025d110c241c57": "INV_meridian-components-co-ltd_dffbd4.pdf",
+    "a2c1af4548c669545913d72f75de65a5231f3761e728cdf5337879e3a3743264": "PO_juniper-merchants-inc_cf4e67.pdf",
+    "728d76a20269f2e4632e144855cab08d7a61629f39e64372fa9bbe03cf547303": "PO_summit-partners-ltd_1bdafb.pdf",
+    "66865ec5d286b38ee0c3657f81a3635364d1639ad02aa95f937f2fdc26ff0b21": "PO_union-foods-corp_cc3109.pdf",
+    "2314063f2c5dfb7469f2330579400140720c8489aa6d25f5604bd27a3d5689d4": "PO_boreal-components-co_8d47f3.pdf",
+    "c679110cb9aa890e128f49a56c38e785e809a8193cc87d2289fd88eeb35eb6c8": "PO_delta-sports-co-ltd_c10df2.pdf",
+    "8e3f26374152e9516c10389962e751d18b7bd70c6b35858a6b053bd4f372b571": "PO_iris-sports-corp_6e7b97.pdf",
+    "4afb5b0abd0ad8263ab04e42c2674b8fc05b77ddc8aca06edee1e29b05b8085a": "PO_vantage-outdoor-corp_693bfc.pdf",
 }
 
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
