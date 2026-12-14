@@ -326,7 +326,6 @@ export default function Result({ v, pageSrc, file, checks, onCheck, initialTab, 
                 : <div className="empty-row">{allTodos.length ? "이 조건에 맞는 항목이 없어요" : "이 문서에는 할 일이 없어요"}</div>}
             </div>
           </section>
-          <p className="foot-note"><span>표의 값과 원문 확인하세요</span></p>
         </div>
       </div>
       <MailDialog req={mailReq} pageSrc={pageSrc} onClose={() => setMailReq(null)} onSent={(seq, m) => setSentMail((s) => ({ ...s, [seq]: m }))} />
