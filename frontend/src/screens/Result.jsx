@@ -5,8 +5,8 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Ic } from "../ui/icons.jsx";
-import { CopyBtn, Segs, copyText, setTerms } from "../ui/common.jsx";
-import { todoText, causeText } from "../adapters/fromResult.js";
+import { CopyBtn, Segs, setTerms } from "../ui/common.jsx";
+import { causeText } from "../adapters/fromResult.js";
 import { locateFields } from "../adapters/pdfBoxes.js";
 import MailDialog from "../ui/MailDialog.jsx";
 import { mailSent } from "../api/client.js";
@@ -309,8 +309,7 @@ export default function Result({ v, pageSrc, file, checks, onCheck, initialTab, 
           </section>
           <section className="card sec" id="sec-todo" role="tabpanel" aria-labelledby="tab-todo" hidden={rtab !== "todo"}>
             <div className="sec-head"><h3>할 일</h3><span className="aside">
-              {allTodos.some((x) => x.ai) && <span className="ai"><Ic n="spark" />AI 작성 {allTodos.filter((x) => x.ai).length}개</span>}· 금액·날짜는 문서 값
-              <button className="btn btn-ghost btn-xs" onClick={() => copyText(todoText(v, ck), "할 일")}><Ic n="copy" />글로 복사</button></span></div>
+              {allTodos.some((x) => x.ai) && <span className="ai"><Ic n="spark" />AI 작성 {allTodos.filter((x) => x.ai).length}개</span>}· 금액·날짜는 문서 값</span></div>
             <div className="cl-top"><div className="cl-prog"><span className="t"><b>{allTodos.length}개 중 {doneN}개</b> 완료</span><div className="bar"><i style={{ width: `${allTodos.length ? (doneN / allTodos.length) * 100 : 0}%` }} /></div></div></div>
             <div className="cl-list">
               {todoList.length ? [["할 일", "실제로 처리할 일", true]].map(([name, hint, act]) => {
