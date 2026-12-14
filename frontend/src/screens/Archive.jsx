@@ -1,6 +1,6 @@
 /* S5 문서 보관함 (hbj 12.04) — 설계: members/hbj/ux/문서보관함_설계.md
  * 두 보기 (12-14): 문서 [할 일 남은 문서 | 완료한 문서] · 남은 할 일 [남은 할 일 | 완료한 일]. 위 탭은 둘, 아래 단계에서 고른다. 체크하면 바로 저장.
- * 문서 줄 아이콘은 종류별: 송장은 영수증+'송장'(파랑), 발주서는 클립보드+'발주서'(청록). 파일 이름 옆 종류 꼬리표는 아이콘으로 옮김.
+ * 문서 줄 아이콘은 종류별: 송장은 '송장'(파랑), 발주서는 '발주서'(청록) 글자만. 파일 이름 옆 종류 꼬리표는 아이콘으로 옮김.
  */
 import { useEffect, useMemo, useState } from "react";
 import { Ic } from "../ui/icons.jsx";
@@ -165,7 +165,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
             const pct = r.todos.length ? ((r.todos.length - r.open) / r.todos.length) * 100 : 0;
             return (
               <div key={r.id} className="ar-row" role="button" tabIndex={0} onClick={() => onOpen(r.id)} onKeyDown={(e) => { if (e.key === "Enter") onOpen(r.id); }}>
-                <span className={"ar-ic " + (r.kind === "po" ? "k-po" : "k-inv")} title={r.badge}><Ic n={r.kind === "po" ? "po" : "invoice"} /><b>{r.badge}</b></span>
+                <span className={"ar-ic " + (r.kind === "po" ? "k-po" : "k-inv")} title={r.badge}><b>{r.badge}</b></span>
                 <div className="ar-main">
                   <div className="ar-t"><b title={r.fileName}>{r.fileName}</b>{r.party && <span className="ar-party">{r.party}</span>}</div>
                   <div className="ar-m">

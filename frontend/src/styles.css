@@ -996,10 +996,10 @@ body.is-resizing iframe, body.is-resizing img { pointer-events: none; }
 .ar-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ar-ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
 .ar-ic svg { width: 17px; height: 17px; }
-.ar-row .ar-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; grid-template-rows: auto auto; align-content: center; justify-items: center; gap: 1px; }
-.ar-row .ar-ic svg { width: 15px; height: 15px; }
-.ar-row .ar-ic b { font-size: 9.5px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
-.ar-ic.k-po { background: #e6f6f4; color: #0f8a7e; }   /* 발주서: 청록 클립보드+'발주서', 송장: 파랑 영수증+'송장' */
+.ar-row .ar-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; }
+.ar-row .ar-ic b { font-size: 12.5px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+.ar-row .ar-ic.k-po b { font-size: 11px; }
+.ar-ic.k-po { background: #e6f6f4; color: #0f8a7e; }   /* 발주서: 청록 '발주서', 송장: 파랑 '송장' (글자만) */
 .ar-main { min-width: 0; display: grid; gap: 4px; }
 .ar-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ar-t b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
