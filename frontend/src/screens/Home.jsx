@@ -30,7 +30,7 @@ function Hero({ onUpload, onArchive }) {
   return (
     <section className="home-hero">
       <span className="home-badge"><span className="home-spark"><Ic n="spark" /></span>AI 무역 서류 비서<i />사내 서버에서만 처리</span>
-      <h1>영문 무역 서류, <span className="grad">한눈에 AI가 한글로</span></h1>
+      <h1>영문 무역 서류, 한눈에<br /><span className="grad">AI 해설부터 검산·할 일까지</span></h1>
       <p>AI가 송장·발주서를 읽고 금액을 검산해 해설과 할 일까지 정리해요.</p>
       <div className="home-cta">
         <button className="btn home-go" onClick={onUpload}><Ic n="upload" />문서 불러오기</button>
