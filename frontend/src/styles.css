@@ -1322,3 +1322,7 @@ dialog.mail-dlg { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh 
   .home-fc { padding-top: 12px; padding-bottom: 10px; }
   .home-hero { gap: 8px; }
 }
+/* 12-14 할 일 진행: 막대를 칸 끝까지, 오른쪽에 완료 % */
+.cl-prog { max-width: none; }
+.cl-prog .t { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cl-prog .t .pct { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }

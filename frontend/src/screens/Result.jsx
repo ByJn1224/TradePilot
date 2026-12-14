@@ -310,7 +310,7 @@ export default function Result({ v, pageSrc, file, checks, onCheck, initialTab, 
           <section className="card sec" id="sec-todo" role="tabpanel" aria-labelledby="tab-todo" hidden={rtab !== "todo"}>
             <div className="sec-head"><h3>할 일</h3><span className="aside">
               {allTodos.some((x) => x.ai) && <span className="ai"><Ic n="spark" />AI 작성 {allTodos.filter((x) => x.ai).length}개</span>}· 금액·날짜는 문서 값</span></div>
-            <div className="cl-top"><div className="cl-prog"><span className="t"><b>{allTodos.length}개 중 {doneN}개</b> 완료</span><div className="bar"><i style={{ width: `${allTodos.length ? (doneN / allTodos.length) * 100 : 0}%` }} /></div></div></div>
+            <div className="cl-top"><div className="cl-prog"><span className="t"><span><b>{allTodos.length}개 중 {doneN}개</b> 완료</span><b className="pct">{allTodos.length ? Math.round((doneN / allTodos.length) * 100) : 0}%</b></span><div className="bar"><i style={{ width: `${allTodos.length ? (doneN / allTodos.length) * 100 : 0}%` }} /></div></div></div>
             <div className="cl-list">
               {todoList.length ? [["할 일", "실제로 처리할 일", true]].map(([name, hint, act]) => {
                 const xs = todoList.filter((x) => x.act === act);
@@ -326,9 +326,7 @@ export default function Result({ v, pageSrc, file, checks, onCheck, initialTab, 
                 : <div className="empty-row">{allTodos.length ? "이 조건에 맞는 항목이 없어요" : "이 문서에는 할 일이 없어요"}</div>}
             </div>
           </section>
-          <p className="foot-note"><span>✦ 표시는 AI가 쓴 글이라 틀릴 수 있어요. 표의 값과 원문으로 확인하세요.</span><span>{archived
-            ? "시연 문서라 사내 서버의 무역 문서 보관함에도 저장했어요. 보관함에서 지울 수 있어요."
-            : "올린 문서는 사내 서버에서 처리하고 시연 후 삭제해요. 시연 문서가 아니면 무역 문서 보관함에 저장하지 않아요."}</span></p>
+          <p className="foot-note"><span>표의 값과 원문 확인하세요</span></p>
         </div>
       </div>
       <MailDialog req={mailReq} pageSrc={pageSrc} onClose={() => setMailReq(null)} onSent={(seq, m) => setSentMail((s) => ({ ...s, [seq]: m }))} />
