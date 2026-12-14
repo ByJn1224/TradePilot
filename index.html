@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradePilot | Team Eye2Text</title>
+  <meta name="description" content="영문 송장·발주서를 올리면 사내 서버 안에서 금액을 검산하고, 쉬운 한글 해설과 부서별 할 일을 만들어 주는 온프레미스 무역 문서 AI">
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --ink: #1a1d2e;
+      --muted: #575d73;
+      --line: #e1e4f0;
+      --accent: #4f46e5;
+      --accent-ink: #4338ca;
+      --tint: #eef0fd;
+      --dark: #2b2f45;
+      --code-bg: #eef0f6;
+      --danger: #c62828;
+      --warn: #c26a00;
+      --safe: #2e8b57;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11131c;
+        --surface: #1a1d2a;
+        --ink: #e7e9f3;
+        --muted: #a2a7bd;
+        --line: #2a2e40;
+        --accent: #818cf8;
+        --accent-ink: #a5b4fc;
+        --tint: #1e2238;
+        --dark: #0b0d14;
+        --code-bg: #232739;
+        --danger: #f26d6d;
+        --warn: #f2a33a;
+        --safe: #5fd08f;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent-ink); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* 상단 메뉴 */
+    nav.top {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav.top .wrap { display: flex; gap: 18px; align-items: center; height: 52px; overflow-x: auto; white-space: nowrap; }
+    nav.top strong { margin-right: 6px; }
+    nav.top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav.top a:hover { color: var(--ink); }
+
+    /* 첫 화면 */
+    header.hero { padding: 56px 0 32px; }
+    .eyebrow { color: var(--accent-ink); font-weight: 700; font-size: 14px; letter-spacing: .04em; margin: 0 0 8px; }
+    h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: clamp(17px, 2.6vw, 20px); color: var(--muted); margin: 0 0 22px; max-width: 780px; }
+    .ask {
+      display: inline-block; background: var(--tint); border: 1px solid var(--line);
+      border-radius: 999px; padding: 8px 18px; font-weight: 600; margin-bottom: 24px;
+    }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 10px; font-weight: 700;
+      text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #11131c; } }
+    .shot { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 8px 28px rgba(0,0,0,.06); }
+    figure { margin: 0; }
+    figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+    /* 공통 섹션 */
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(24px, 4vw, 30px); margin: 0 0 6px; letter-spacing: -0.01em; }
+    h2 + .sub { color: var(--muted); margin: 0 0 24px; }
+    h3 { font-size: 18px; margin: 32px 0 10px; }
+    .grid { display: grid; gap: 16px; }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+    .g4 { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+    .g2x { grid-template-columns: repeat(2, 1fr); }
+    td.who { white-space: nowrap; font-weight: 700; }
+    .grid > *, .flow > *, .stats > * { min-width: 0; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .card h4 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card.us { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .card.us h4 { color: var(--accent-ink); }
+    .card .num { font-size: 13px; color: var(--accent-ink); font-weight: 700; margin: 0 0 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--tint); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .table-scroll table { min-width: 600px; }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .best { font-weight: 700; color: var(--accent-ink); }
+
+    /* 영상 */
+    .video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video.soon {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0ea5e9 100%);
+      display: grid; place-items: center; text-align: center; color: #fff;
+    }
+    .video.soon .play {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
+      background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.7);
+      display: grid; place-items: center;
+    }
+    .video.soon .play::before { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+    .video.soon b { display: block; font-size: clamp(18px, 3vw, 24px); }
+    .video.soon span { font-size: 14px; opacity: .85; }
+
+    /* 작동 원리 */
+    .flow { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); counter-reset: step; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--dark); color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 8px;
+    }
+    .step.ai::before { background: var(--accent); }
+    .step h4 { margin: 0 0 2px; font-size: 16px; }
+    .step .tech { font-size: 13px; color: var(--accent-ink); font-weight: 700; margin: 0 0 6px; }
+    .step p { margin: 0; font-size: 14px; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+    .note { background: var(--tint); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 18px 0 0; font-size: 15px; }
+    code { background: var(--code-bg); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+
+    /* 변환 예시 */
+    .trace { display: grid; gap: 8px; }
+    .trace div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+    .trace b { display: inline-block; min-width: 118px; color: var(--accent-ink); font-size: 14px; }
+
+    /* 결과 */
+    .stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); margin-bottom: 8px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .stat .big { font-size: 32px; font-weight: 800; line-height: 1.2; color: var(--accent-ink); }
+    .stat .lbl { font-size: 14px; color: var(--muted); }
+    .bars { display: grid; gap: 8px; margin-top: 8px; }
+    .bar { display: grid; grid-template-columns: 200px 1fr 64px; gap: 10px; align-items: center; font-size: 14px; }
+    .bar .track { background: var(--code-bg); border-radius: 6px; height: 14px; overflow: hidden; }
+    .bar .fill { background: #a3a8c3; height: 100%; border-radius: 6px; }
+    .bar.top .fill { background: var(--accent); }
+    .bar.top { font-weight: 700; }
+    .bar.drop .fill { background: #d98a6b; }
+    .bar .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    @media (prefers-color-scheme: dark) { .bar .fill { background: #4a4f68; } }
+
+    ul.clean { margin: 0; padding-left: 20px; }
+    ul.clean li { margin: 4px 0; }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 560px) {
+      .bar { grid-template-columns: 120px 1fr 56px; font-size: 13px; }
+      section { padding: 36px 0; }
+      .trace b { display: block; }
+      .g2x { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="top" aria-label="페이지 메뉴">
+  <div class="wrap">
+    <strong>TradePilot</strong>
+    <a href="#problem">문제</a>
+    <a href="#demo">해결과 데모</a>
+    <a href="#how">작동 원리</a>
+    <a href="#result">결과</a>
+    <a href="#limit">한계</a>
+    <a href="#team">팀과 링크</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">K-Digital Training · Document AI 프로젝트 · Team Eye2Text 3인 · 2026.11.23 ~ 12.17</p>
+    <h1>TradePilot</h1>
+    <p class="lead">영문 송장·발주서(PDF·스캔·사진)를 한 장 올리면, 사내 서버 안에서 금액을 다시 계산해 오류를 찾고, 무역 용어를 풀어 쓴 쉬운 한글 해설과 부서별 할 일까지 만들어 주는 온프레미스 무역 문서 AI입니다.</p>
+    <div class="ask">이해는 AI에게, 검증은 코드에게 — 문서 1건 평균 11.2초 · 외부 전송 0건</div>
+    <div class="buttons">
+      <a class="btn primary" href="#demo">시연 영상 보기</a>
+      <a class="btn" href="#how">작동 원리</a>
+      <a class="btn" href="https://github.com/artaban125/TradePilot">코드 (GitHub)</a>
+    </div>
+    <figure class="shot">
+      <img src="images/result.jpg" width="1440" height="810" alt="TradePilot 분석 결과 화면. 왼쪽에 영문 송장 원문이 있고 총액 칸이 빨간 테두리로 표시되어 있다. 오른쪽 위에는 '검산에서 1건을 찾았어요 · 총액이 맞지 않아요' 경고와 문서에 적힌 총액 3,209.12 USD, 계산한 총액 3,290.12 USD, 차이 81.00 USD가 보이고, 아래 쉬운 해설 탭에 한국어 해설 문단이 보인다.">
+    </figure>
+    <figcaption>총액이 틀린 송장 — 원문 대조 뷰어, 검산 경고(문서 3,209.12 ≠ 계산 3,290.12 USD), 쉬운 한글 해설</figcaption>
+  </div>
+</header>
+
+<main>
+
+<section id="problem">
+  <div class="wrap">
+    <h2>문제</h2>
+    <p class="sub">무역 전담 인력이 없는 중소기업 실무자는 해외 거래처의 영문 송장·발주서를 받으면 읽고, 해석하고, 할 일을 정리하는 데서 막힙니다. 범용 대형 LLM에 맡기기에는 기밀과 숫자가 걱정입니다.</p>
+
+    <div class="grid g2x">
+      <div class="card"><p class="num">01</p><h4>양식이 제각각</h4><p>거래처마다 표 구조와 항목 이름이 달라, 고정 규칙이나 단순 OCR로는 누락·오인식이 생깁니다.</p></div>
+      <div class="card"><p class="num">02</p><h4>전문 용어 해석</h4><p>FOB·CIF·T/T·L/C처럼 조건마다 비용과 위험이 달라지는 용어를 매번 따로 찾아야 하고, 일반 번역기는 문맥을 놓칩니다.</p></div>
+      <div class="card"><p class="num">03</p><h4>문서마다 다른 할 일</h4><p>송장은 외화 송금, 발주서는 생산·선적 일정 조율입니다. 고정 체크리스트로는 비고란 요청까지 판단할 수 없습니다.</p></div>
+      <div class="card"><p class="num">04</p><h4>숫자와 보안</h4><p>금액·기한 한 자리 오류가 오송금으로 이어집니다. 생성 AI만 쓰면 숫자가 바뀔 수 있고, 클라우드 API는 단가·거래처 같은 기밀을 밖으로 보냅니다.</p></div>
+    </div>
+
+    <h3>비슷한 서비스와의 차이</h3>
+    <div class="grid g3">
+      <div class="card"><h4>Affinda</h4><p>문서 필드 추출·검증·ERP 연동은 되지만, 무역 조건 한글 해설과 부서별 할 일은 없습니다.</p></div>
+      <div class="card"><h4>Adobe Acrobat AI</h4><p>범용 PDF 요약·질의응답입니다. 무역 용어집과 금액 검산이 없고 외부 클라우드에서 처리합니다.</p></div>
+      <div class="card us"><h4>TradePilot</h4><p>추출 → <b>코드 검산</b> → 용어 고정 번역 → 해설·할 일을 한 흐름으로 묶고, <b>외부 API 없이 사내 GPU 1대</b>에서 끝냅니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>해결 방법과 데모</h2>
+    <p class="sub">문서 한 장에서 세 가지 한글 결과를 만듭니다. ① 누가 무엇을 팔았고 언제까지 얼마를 보내야 하는지 알려 주는 쉬운 해설, ② 거래처·총액·기한·품목을 정리한 거래정보, ③ '결제 기한까지 송금하기' 같은 부서별 할 일.</p>
+
+    <figure>
+      <!-- 시연 영상을 YouTube에 올린 뒤 아래 div 전체를 이 iframe으로 바꾸세요 (VIDEO_ID 자리에 영상 ID):
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="TradePilot 시연 영상" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      -->
+      <div class="video soon" id="demo-video" role="img" aria-label="시연 영상 자리. 영상은 준비 중이며 YouTube에 공개할 예정">
+        <div><div class="play"></div><b>시연 영상 준비 중</b><span>YouTube 공개 예정</span></div>
+      </div>
+      <figcaption><b>시연 시나리오</b> — ① 총액 오류가 들어간 송장 업로드 → ② 읽기·검산·용어 번역·해설 4단계 실시간 처리 → ③ '총액 불일치' 경고와 점선 용어 뜻 확인 → ④ 휴대폰으로 찍은 발주서: 흐린 사진 재촬영 안내와 정상 처리 → ⑤ 문서 보관함에서 남은 할 일·기한 관리</figcaption>
+    </figure>
+
+    <div class="grid g2" style="margin-top: 28px">
+      <figure>
+        <div class="shot"><img src="images/home.jpg" width="1440" height="810" loading="lazy" alt="TradePilot 첫 화면. '영문 무역 문서, 한눈에 / AI 해설부터 할 일까지' 제목 아래 무역 문서 불러오기와 무역 문서 보관함 버튼, 문서 올리기·AI 분석·해설·할 일 확인·보관함에서 관리 4단계, AI 문서 읽기·금액 검산·쉬운 한국어 해설·할 일·기한 관리 기능 카드 4개가 보인다."></div>
+        <figcaption><b>첫 화면</b> — 문서 올리기 → AI 분석 → 해설·할 일 확인 → 보관함에서 관리</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="images/todo.jpg" width="1440" height="810" loading="lazy" alt="송장 분석 결과의 할 일 탭. '거래처에 정확한 금액을 확인한 뒤 결제 기한까지 송금하기(문서 총액 3,209.12 USD, 계산한 총액 3,290.12 USD)' 할 일에 D-12 표시와 근거 '총액 · 결제 기한'이 붙어 있고, 두 번째로 AI가 쓴 '송장은 30일 이내 송금 또는 수표로 결제하기' 할 일이 보인다."></div>
+        <figcaption><b>할 일</b> — 금액이 틀린 송장은 '금액 확인 뒤 송금하기'로 자동 전환, 근거 항목과 기한(D-12) 표시, ✦는 AI가 쓴 항목</figcaption>
+      </figure>
+    </div>
+
+    <figure class="shot" style="margin-top: 20px">
+      <img src="images/archive.jpg" width="1440" height="810" loading="lazy" alt="무역 문서 보관함 화면. 위에 남은 할 일 20개, 기한 7일 이내 3개, 검산 오류·주의 문서 2건 카드가 있고, 아래에 발주서·송장 목록이 거래처 이름, 금액, 납기일·결제 기한, D-day, 남은 할 일 수와 함께 나열되어 있다.">
+    </figure>
+    <figcaption><b>무역 문서 보관함</b> — 분석한 문서를 사내 서버(SQLite)에 모아 남은 할 일·기한 임박·검산 오류 문서를 한눈에 관리</figcaption>
+
+    <h3>송금 요청 메일 (MCP) — 사람이 승인해야만 발송</h3>
+    <div class="grid g3">
+      <div class="card"><h4>① 초안 조립</h4><p>거래처·금액·계좌·기한을 검증된 JSON에서 <b>코드가</b> 채워 송금 요청 메일 초안을 만듭니다.</p></div>
+      <div class="card"><h4>② 사람 승인</h4><p>사용자가 수신자와 금액을 확인하고 <b>[전송]</b>을 눌러야만 진행됩니다. AI 자동 발송은 막았습니다.</p></div>
+      <div class="card"><h4>③ MCP 발송</h4><p>LLM 도구 호출 없이 백엔드 코드가 Gmail MCP를 호출하고 이력을 남깁니다.</p></div>
+    </div>
+    <p class="note">7B 로컬 LLM에 외부 도구 권한을 주면 호출 형식을 틀리거나, 보내지 않았는데 보냈다고 답하는 경우가 있었습니다. 그래서 <b>메일 발송은 코드가 직접 제어</b>하고, 총액이 맞지 않는 문서는 송금 할 일이 '금액 확인 뒤 송금하기'로 바뀌어 오송금을 막습니다.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>작동 원리</h2>
+    <p class="sub">업로드 한 번을 8단계로 처리합니다. AI는 문서를 읽고 문장을 쓰고, 금액·날짜·수량 같은 숫자는 코드가 책임집니다.</p>
+
+    <div class="flow">
+      <div class="step"><h4>입력·PDF 변환</h4><p class="tech">ingest</p><p>200dpi 이미지로 렌더링, 전자 PDF는 텍스트 힌트도 함께 추출</p></div>
+      <div class="step"><h4>선명도 검사</h4><p class="tech">quality</p><p>흐린 사진은 분석 전에 막고 재촬영을 안내</p></div>
+      <div class="step ai"><h4>VLM 필드 추출</h4><p class="tech">Qwen2.5-VL-7B · LoRA · 4bit</p><p>문서를 읽어 구조화 JSON 생성, 후처리 규칙 R-01~24 적용 (약 8초)</p></div>
+      <div class="step"><h4>코드 검산·방어</h4><p class="tech">V-01~07</p><p>품목·할인·세금·총액 재계산, 문서 속 지시문(프롬프트 인젝션) 격리</p></div>
+      <div class="step"><h4>키워드 RAG</h4><p class="tech">용어집 911개 · 규칙 60개</p><p>관세청·Incoterms 용어와 대응 규칙을 정확히 일치시켜 찾음 (문서당 4.8ms)</p></div>
+      <div class="step ai"><h4>용어 고정 번역</h4><p class="tech">A.X 4.0 Light · 4bit</p><p>용어를 [[T]]로 가린 뒤 번역하고, 숫자를 코드로 대조 (0.28초)</p></div>
+      <div class="step ai"><h4>해설·할 일 생성</h4><p class="tech">같은 A.X 모델 2번째 호출</p><p>검증된 사실만 받아 쉬운 해설과 할 일 작성, 없는 숫자를 쓰면 다시 생성</p></div>
+      <div class="step"><h4>반환·보관·메일</h4><p class="tech">FastAPI · SQLite · MCP</p><p>원문 대조 뷰어로 반환, 보관함 저장, 송금 요청 메일</p></div>
+    </div>
+    <p class="legend"><span><i style="background: var(--accent)"></i>AI 모델</span><span><i style="background: var(--dark)"></i>코드·규칙</span></p>
+
+    <h3>번역 예시 — 용어는 용어집, 숫자는 코드가 지킨다</h3>
+    <div class="trace">
+      <div><b>① 원문 (VLM)</b> "Goods dispatched within 2 business days. … A 15% restocking fee applies to returns."</div>
+      <div><b>② 용어 가리기</b> "…within 2 [[T1]]. … A 15% [[T2]] applies to returns." (T1=영업일, T2=반품 수수료)</div>
+      <div><b>③ 번역 (A.X)</b> "상품이 2 [[T1]] 내에 발송됩니다. … 반품 시 15% [[T2]]가 적용됩니다."</div>
+      <div><b>④ 코드 검사</b> 숫자 2·15 원문 대조 ✓ · 토큰 T1·T2 1회씩 ✓ · 어긋나면 자동 재번역 → 경고</div>
+      <div><b>⑤ 용어 복원</b> "상품이 2 <b style="min-width:0;font-size:inherit">영업일</b> 내에 발송됩니다. … 반품 시 15% <b style="min-width:0;font-size:inherit">반품 수수료</b>가 적용됩니다."</div>
+    </div>
+    <p class="note">왜 벡터 검색이 아닌 키워드 RAG인가 — 무역 용어는 비슷한 문장이 아니라 <b>정해진 표준 뜻과 정확히 일치</b>해야 하고, 화면에 근거(용어 ID·규칙 ID)를 보여 줄 수 있기 때문입니다. <code>Net 30 · NET30</code>, <code>T/T · TT · Telegraphic Transfer</code>처럼 표기가 달라도 하나의 표준 뜻으로 모읍니다.</p>
+
+    <h3>배포 구조</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>구성</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>서버</td><td>사내 GPU 서버 1대 · NVIDIA RTX 4090 24GB · Ubuntu 24.04</td></tr>
+          <tr><td>web 컨테이너</td><td>Nginx (54MB) — React 화면 제공, <code>/api</code> 요청을 백엔드로 전달</td></tr>
+          <tr><td>backend 컨테이너</td><td>FastAPI + Qwen2.5-VL(4bit) + A.X 4.0(4bit) 상시 탑재 · GPU 메모리 13.5GB · 재기동 10초</td></tr>
+          <tr><td>볼륨</td><td>모델 가중치 · 실행 기록 · 보관함 DB를 컨테이너 밖에 두어 업데이트해도 데이터 유지</td></tr>
+          <tr><td>재현성</td><td>Docker 전환 전후 25건 분석 결과 100% 동일</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap">
+    <h2>결과</h2>
+    <p class="sub">핵심 성공 기준 4가지를 모두 넘었습니다. "신규 양식"은 학습에 전혀 쓰지 않은 양식 3종의 문서 100건입니다.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="big">99.3%</div><div class="lbl">필드 추출 F1 (목표 90%)<br>신규 양식 100건 F1 98.6%</div></div>
+      <div class="stat"><div class="big">52 / 52</div><div class="lbl">금액 오류 탐지<br>정상 문서 오탐 0</div></div>
+      <div class="stat"><div class="big">95.1%</div><div class="lbl">해설·체크리스트 적절성 (목표 85%)<br>대표 문서 30건 팀원 채점</div></div>
+      <div class="stat"><div class="big">11.2초</div><div class="lbl">문서 1건 처리 (목표 30초)<br>10건 연속 평균</div></div>
+    </div>
+
+    <h3>VLM 신규 양식 정확도 (학습에 없던 양식 100건)</h3>
+    <div class="bars" role="img" aria-label="신규 양식 정확도: 원본 프롬프트 80.5%, 시험 모델 2,000건 96.3%, 최종 v4 A100 96.9%, v4와 후처리 98.4%, v5 재학습 98.2%로 미채택">
+      <div class="bar"><span>① 원본 프롬프트</span><div class="track"><div class="fill" style="width: 80.5%"></div></div><span class="v">80.5%</span></div>
+      <div class="bar"><span>② 시험 학습 (2,000건)</span><div class="track"><div class="fill" style="width: 96.3%"></div></div><span class="v">96.3%</span></div>
+      <div class="bar"><span>③ 최종 v4 (A100, 5,000건)</span><div class="track"><div class="fill" style="width: 96.9%"></div></div><span class="v">96.9%</span></div>
+      <div class="bar top"><span>④ v4 + 후처리 규칙 ★</span><div class="track"><div class="fill" style="width: 98.4%"></div></div><span class="v">98.4%</span></div>
+      <div class="bar drop"><span>⑤ v5 재학습 (미채택)</span><div class="track"><div class="fill" style="width: 98.2%"></div></div><span class="v">98.2%</span></div>
+    </div>
+    <p>날짜를 보강한 v5는 학습한 양식에서만 조금 오르고 신규 양식과 배송지 정확도가 떨어져 채택하지 않았습니다. 무역 핵심 칸(인코텀즈·결제 조건 등) 정확도는 원본 24.0% → <b>98.6%</b>, 없는 값을 지어내는 환각은 32.4% → <b>0.1%</b>로 줄었습니다.</p>
+
+    <h3>VLM 학습 방식 비교 (5,000건, 같은 프롬프트)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>학습 방식</th><th class="num">평가셋 554</th><th class="num">신규 양식 100</th><th class="num">추론 속도</th><th class="num">VRAM</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>A100 bf16 LoRA → 병합 후 4bit ★</td><td class="num">99.2%</td><td class="num">96.9%</td><td class="num">8.0초</td><td class="num">6.5 GiB</td></tr>
+          <tr><td>RTX 4090 QLoRA → 병합 후 4bit</td><td class="num">99.5%</td><td class="num">98.0%</td><td class="num">8.2초</td><td class="num">6.5 GiB</td></tr>
+          <tr><td>(참고) 시험 모델 2,000건</td><td class="num">—</td><td class="num">96.3%</td><td class="num">15.9초</td><td class="num">7.3 GiB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>4090 모델은 점수는 조금 높았지만 구매자를 배송지로 잘못 읽는 경우가 50건 중 36건 있어 <b>A100 모델</b>을 골랐습니다. 학습 뒤 병합해 4bit로 올리니 추론 속도가 2배 빨라졌습니다.</p>
+
+    <h3>안전장치별 결과</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>안전장치</th><th>하는 일</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>코드 검산·방어</td><td>단가×수량·할인·세금·총액 재계산, 문서 속 지시문 격리</td><td class="best">오류 52/52 · 오탐 0</td></tr>
+          <tr><td>무역 용어집 RAG</td><td>관세청·Incoterms 표준 번역 고정, 표기 변형 흡수 (오매칭 1.2% → 0)</td><td class="best">적중률 100% (1,090건)</td></tr>
+          <tr><td>번역 LLM (A.X 4.0)</td><td>3인 블라인드 평가(153항목·459표)로 EXAONE 3.5 대신 채택, 숫자·부정어 변조 검사</td><td class="best">숫자 보존 100% · 0.28초</td></tr>
+          <tr><td>해설·할 일 LLM</td><td>검증된 사실만 입력, 없는 숫자를 쓰면 자동 재생성, 주어가 바뀐 할 일은 폐기</td><td class="best">적절성 95.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>평가·시연 피드백과 개선</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>발견한 문제</th><th>개선</th></tr></thead>
+        <tbody>
+          <tr><td>체크리스트 220개 — 핵심 파악이 늦음</td><td>할 일과 확인할 것으로 나누고 중복 정리 → <b>89개</b> (할 일 26 + 확인할 것 63)</td></tr>
+          <tr><td>'송금 처리 요망'처럼 행동이 불분명한 문장</td><td>'~송금하기', '~확인하기'처럼 행동 중심 어미로 통일</td></tr>
+          <tr><td>할 일 판정 오류</td><td>해설·할 일 생성 뒤 코드 검사 → 오판정 4건 → 0</td></tr>
+          <tr><td>'수령 후 30일 이내'처럼 날짜가 정해지지 않은 기한</td><td>결제 조건으로 날짜를 계산하고 '추정·확인 필요'로 표시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>테스트 시나리오 13종 중 12개 통과, 1개 조건부 통과(실패 0)였고, 실제 기업 문서 2건도 사내 서버에서 끝까지 처리했습니다.</p>
+  </div>
+</section>
+
+<section id="limit">
+  <div class="wrap">
+    <h2>한계와 다음 단계</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h4>한계</h4>
+        <ul class="clean">
+          <li>스캔 발주서에서 발행일과 납기일을 일부 혼동합니다.</li>
+          <li>한 쪽짜리 문서 중심이라 여러 쪽 송장은 아직 지원하지 않습니다.</li>
+          <li>선하증권(B/L)·포장명세서와의 서류 간 교차 대조가 없습니다.</li>
+          <li>용어 적중률 100%는 표현이 제한된 AI Hub·합성 문서 1,090건 기준이고, 현업 실무자 대상 사용자 시험은 하지 못했습니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>다음 단계</h4>
+        <ul class="clean">
+          <li>vLLM 서빙으로 VLM 추론 속도 2~3배 단축</li>
+          <li>2쪽 이상 PDF 병합 추출과 표 행 단위 검증</li>
+          <li>선하증권·포장명세서 포함 무역 서류 3종 교차 대조</li>
+          <li>사내 ERP·관세청 UNI-PASS 신고 초안 연동, 실무자 파일럿 테스트</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><b>배운 점</b> — 생성형 AI에 모든 것을 맡기기보다 <b>이해와 생성은 AI에게, 숫자와 규칙 검증은 코드에게</b> 나눠 맡길 때 현업에서 믿고 쓸 수 있는 서비스가 된다.</p>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>팀과 링크</h2>
+    <p class="sub">Team Eye2Text · 3인 · 2026.11.23 ~ 12.17</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>팀원</th><th>역할</th><th>담당</th></tr></thead>
+        <tbody>
+          <tr><td class="who">이규남</td><td class="who" style="font-weight:400">LLM · Backend</td><td>무역 용어집·대응 규칙과 키워드 RAG · A.X 번역·해설·체크리스트 · 검산(V-01~07) · FastAPI 백엔드 통합 · VLM 최종 학습 · Docker 배포 · 송금 메일(MCP)</td></tr>
+          <tr><td class="who">김종호</td><td class="who" style="font-weight:400">Vision · Data · 평가</td><td>VLM 모델 비교(Qwen2.5-VL·InternVL3)와 QLoRA 학습 · 추출 스키마·프롬프트·후처리 규칙 설계 · 누수 없는 평가셋 · 품질 채점</td></tr>
+          <tr><td class="who">한병준</td><td class="who" style="font-weight:400">PM · Frontend</td><td>일정·범위 관리와 기획서 총괄 · React 화면과 원문 위치 대조 뷰어 · SQLite 문서 보관함 · 핵심 용어집 · 선명도 측정</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>기술 스택</h3>
+    <p>Python 3.11 · PyTorch 2.6 · Qwen2.5-VL-7B (LoRA·4bit) · A.X 4.0 Light (4bit) · FastAPI · React (Vite) · SQLite · Docker Compose · Nginx · MCP · pytest</p>
+
+    <h3>링크</h3>
+    <ul class="clean">
+      <li>코드: <a href="https://github.com/artaban125/TradePilot">github.com/artaban125/TradePilot</a></li>
+      <li>시연 영상: YouTube 공개 예정</li>
+      <li>결과보고서: <a href="https://github.com/artaban125/TradePilot/blob/main/docs/TradePilot_결과보고서_v2.pptx">docs/TradePilot_결과보고서_v2.pptx</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">TradePilot · Team Eye2Text · K-Digital Training 팀 프로젝트 (2026.11 ~ 12)</div>
+</footer>
+
+</body>
+</html>
