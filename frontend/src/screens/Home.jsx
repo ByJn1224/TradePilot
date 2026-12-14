@@ -33,8 +33,8 @@ function Hero({ onUpload, onArchive }) {
       <h1>해외 거래 서류,<br /><span className="grad">올리는 순간 한글로</span> 정리돼요</h1>
       <p>영문 송장·발주서를 AI가 읽고 거래정보 표, 쉬운 해설, 체크리스트를 30초 안에 만들어요.<br />금액은 자동으로 검산해서 틀린 곳부터 알려 드려요.</p>
       <div className="home-cta">
-        <button className="btn btn-primary home-go" onClick={onUpload}><Ic n="upload" />문서 불러오기</button>
-        <button className="btn btn-ghost home-sub" onClick={onArchive}>문서 보관함</button>
+        <button className="btn home-go" onClick={onUpload}><Ic n="upload" />문서 불러오기</button>
+        <button className="btn home-go" onClick={onArchive}>문서 보관함</button>
       </div>
       <ol className="home-flow" aria-label="사용 순서">
         <li><b>1</b>문서 불러오기</li><li aria-hidden="true" className="fl-ar" />
