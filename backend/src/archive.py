@@ -50,9 +50,9 @@ DEMO_SHA256 = {
     "c679110cb9aa890e128f49a56c38e785e809a8193cc87d2289fd88eeb35eb6c8": "PO_delta-sports-co-ltd_c10df2.pdf",
     "8e3f26374152e9516c10389962e751d18b7bd70c6b35858a6b053bd4f372b571": "PO_iris-sports-corp_6e7b97.pdf",
     "4afb5b0abd0ad8263ab04e42c2674b8fc05b77ddc8aca06edee1e29b05b8085a": "PO_vantage-outdoor-corp_693bfc.pdf",
-    # 검산 오류 시연 2건 (12-14, 세율 경고가 잘못 뜨던 두 송장 대신. 같은 회사의 다른 송장에서 금액 하나를 틀리게 인쇄)
+    # 검산 오류 시연 2건 (12-14, 세율 경고가 잘못 뜨던 두 송장 대신. 같은 회사의 다른 송장에서 총액을 틀리게 인쇄)
     "5b2994d9f1341d4a5c7a6194585e670e5ff95fb76c62b1446d84606123d24410": "INV_boreal-wholesale-ltd_91d56a_총액오류.pdf",
-    "0be6175014b5f778ca9531808dca9dd0d99a1340834fd269ad6aa34d59fa7087": "INV_iris-distribution-inc_bd1079_수량오류.pdf",
+    "088b59fb69de4d393046536e6985ef896a16873dd1799ef504d1f751202f9e02": "INV_iris-distribution-inc_bd1079_총액오류.pdf",
 }
 
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
