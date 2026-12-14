@@ -68,7 +68,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
   const [dpg, setDpg] = useState(0);                 // 문서 목록 쪽 번호
 
   useEffect(() => {
-    document.title = "문서 보관함 · TradePilot";
+    document.title = "무역 문서 보관함 · TradePilot";
     const load = () => listDocuments().then(setDocs).catch(() => setDocs([]));
     load();
     return onArchiveChange(load);
@@ -109,9 +109,9 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
     toast(on ? "완료한 일로 옮겼어요" : "남은 할 일로 되돌렸어요");
   };
   const clearAll = async () => {
-    if (!window.confirm(`문서 보관함을 모두 비울까요?\n문서 ${rows.length}건의 결과·원문·체크 기록이 지워지고 되돌릴 수 없어요.`)) return;
+    if (!window.confirm(`무역 문서 보관함을 모두 비울까요?\n문서 ${rows.length}건의 결과·원문·체크 기록이 지워지고 되돌릴 수 없어요.`)) return;
     await clearArchive();
-    toast("문서 보관함을 비웠어요");
+    toast("무역 문서 보관함을 비웠어요");
   };
   const del = async (r) => {
     if (!window.confirm(`'${r.fileName}'을(를) 보관함에서 지울까요?\n분석 결과와 체크 기록이 함께 지워져요.`)) return;
@@ -131,7 +131,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
   return (
     <div className={root}>
       <div className="ar-head">
-        <div><h2>문서 보관함</h2><p className="ar-sub">분석한 문서 {rows.length}건 · 남은 할 일 {openTodos.length}개 <span className="ar-local" title="시연 문서만 사내 서버 보관함에 저장돼요. 실제 회사 문서는 저장하지 않아요">시연 문서만 · 사내 서버 보관함</span>
+        <div><h2>무역 문서 보관함</h2><p className="ar-sub">분석한 문서 {rows.length}건 · 남은 할 일 {openTodos.length}개 <span className="ar-local" title="시연 문서만 사내 서버 보관함에 저장돼요. 실제 회사 문서는 저장하지 않아요">시연 문서만 · 사내 서버 보관함</span>
           <button className="btn btn-text btn-sm ar-clear" onClick={clearAll}><Ic n="trash" />보관함 비우기</button></p></div>
         <label className="ar-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === "docs" || mode === "ddone" ? "파일 이름 · 번호 · 거래처 검색" : "할 일 · 파일 이름 검색"} aria-label="검색" /></label>

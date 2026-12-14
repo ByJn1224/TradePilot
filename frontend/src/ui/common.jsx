@@ -58,7 +58,7 @@ export function Segs({ segs, text }) {
     return s.b ? <strong key={i}>{el}</strong> : el;
   });
 }
-const CAT_NAMES = { payment_term: "결제 조건", payment_method: "결제 방식", bank: "은행·계좌", tax_id: "세금", incoterms: "인도 조건", trade_document: "무역 서류", field_label: "항목 이름", note_phrase: "비고 표현", transport: "운송", additional: "추가 표현" };
+const CAT_NAMES = { payment_term: "결제 조건", payment_method: "결제 방식", bank: "은행·계좌", tax_id: "세금", incoterms: "인도 조건", trade_document: "무역 문서", field_label: "항목 이름", note_phrase: "비고 표현", transport: "운송", additional: "추가 표현" };
 export function Tip() {
   const ref = useRef(null);
   const [t, setT] = useState(null);

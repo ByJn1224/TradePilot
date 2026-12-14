@@ -17,27 +17,27 @@ const money = (n) => (n == null ? "—" : n.toLocaleString("en-US", { minimumFra
 const dText = (dd) => (dd == null ? null : dd < 0 ? `${-dd}일 지남` : dd === 0 ? "오늘" : `D-${dd}`);
 
 const FEATURES = [
-  ["doc", "AI 서류 읽기", "PDF·스캔·사진 서류도 칸마다 값을 뽑아 표로 정리", "fx-read"],
+  ["doc", "AI 문서 읽기", "PDF·스캔·사진 문서도 칸마다 값을 뽑아 표로 정리", "fx-read"],
   ["check", "금액 검산", "품목, 세금, 합계를 다시 계산해 문서와\n다른 곳부터 표시", "fx-calc"],
   ["spark", "쉬운 한국어 해설", "거래 조건과 무역 용어를 풀이하고 용어마다 밑줄로 뜻 표시", "fx-explain"],
   ["clock", "할 일·기한 관리", "결제·선적 기한까지 남은 날과 할 일을 체크리스트로", "fx-todo"]
 ];
 
-/* 홈 '서류를 읽어요' 카드 효과: [원문 줄 길이, 칸 이름, 뽑은 값] (시연 송장 값) */
+/* 홈 '문서를 읽어요' 카드 효과: [원문 줄 길이, 칸 이름, 뽑은 값] (시연 송장 값) */
 const READ_FX = [["34%", "송장 번호", "INV-26-1204"], ["26%", "총액", "15,691.93 GBP"], ["30%", "결제 기한", "2027.01.03"]];
 
 function Hero({ onUpload, onArchive }) {
   return (
     <section className="home-hero">
-      <span className="home-badge"><span className="home-spark"><Ic n="spark" /></span>AI 무역 서류 비서<i />사내 서버에서만 처리</span>
-      <h1>영문 무역 서류, 한눈에<br /><span className="grad">AI 해설부터 할 일까지</span></h1>
+      <span className="home-badge"><span className="home-spark"><Ic n="spark" /></span>AI 무역 문서 비서<i />사내 서버에서만 처리</span>
+      <h1>영문 무역 문서, 한눈에<br /><span className="grad">AI 해설부터 할 일까지</span></h1>
       <p>AI가 송장·발주서를 읽고 금액을 검산해 해설과 할 일까지 정리</p>
       <div className="home-cta">
         <button className="btn home-go" onClick={onUpload}><Ic n="upload" />문서 불러오기</button>
-        <button className="btn home-go" onClick={onArchive}>문서 보관함</button>
+        <button className="btn home-go" onClick={onArchive}>무역 문서 보관함</button>
       </div>
       <ol className="home-flow" aria-label="사용 순서">
-        <li><b>1</b>서류 올리기</li><li aria-hidden="true" className="fl-ar" />
+        <li><b>1</b>문서 올리기</li><li aria-hidden="true" className="fl-ar" />
         <li><b>2</b>AI 분석</li><li aria-hidden="true" className="fl-ar" />
         <li><b>3</b>해설·할 일 확인</li><li aria-hidden="true" className="fl-ar" />
         <li><b>4</b>보관함에서 관리</li>
@@ -68,7 +68,7 @@ function Status({ today, onOpen, onArchive, onUpload }) {
 
   return (
     <section className="home-panel" aria-label="내 현황">
-      <div className="home-ph"><h2>내 현황</h2><button className="btn btn-text btn-sm" onClick={() => onArchive()}>문서 보관함 전체 보기<Ic n="arrow" /></button></div>
+      <div className="home-ph"><h2>내 현황</h2><button className="btn btn-text btn-sm" onClick={() => onArchive()}>무역 문서 보관함 전체 보기<Ic n="arrow" /></button></div>
       <div className="home-stats">
         {cards.map(([f, k, n, u, s, tone]) => (
           <button key={f} className={"home-stat " + tone} onClick={() => onArchive(f)}>
@@ -112,7 +112,7 @@ function Features() {
 }
 
 export default function Home({ variant = "b", today, onUpload, onArchive, onOpen, onHome }) {
-  useEffect(() => { document.title = "TradePilot · AI 무역 서류 비서"; }, []);
+  useEffect(() => { document.title = "TradePilot · AI 무역 문서 비서"; }, []);
   return (
     <div className={"home home-" + variant}>
       <div className="home-aurora" aria-hidden="true"><i /><i /><i /></div>

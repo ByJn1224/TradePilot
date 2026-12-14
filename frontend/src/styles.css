@@ -1140,7 +1140,7 @@ button.brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .fx-read .fx .scan { position: absolute; left: 0; right: 0; height: 26px; top: -26px; background: linear-gradient(180deg, transparent, rgba(99,102,241,.22)); border-bottom: 2px solid #6d73f5; animation: fxscan 2.6s ease-in-out infinite; }
 @keyframes fxscan { 0% { top: -26px; } 100% { top: 100%; } }
 
-/* 12-14 '서류를 읽어요' 효과: 레이저(위)는 그대로, 지나간 줄은 형광펜 → 뽑은 칸 이름·값 → 'n칸 읽음' (2.6초 주기, 레이저와 같은 박자) */
+/* 12-14 '문서를 읽어요' 효과: 레이저(위)는 그대로, 지나간 줄은 형광펜 → 뽑은 칸 이름·값 → 'n칸 읽음' (2.6초 주기, 레이저와 같은 박자) */
 .fx-read .fx { gap: 10px; padding-top: 24px; }
 .fx-read .rd { display: flex; align-items: center; gap: 8px; min-height: 18px; }
 .fx-read .fx .rd i { flex: none; height: 7px; border-radius: 4px; background: var(--sunken); }

@@ -72,7 +72,7 @@ export default function App() {
     tick();
     return () => { stop = true; clearTimeout(t); };
   }, [watchHealth]);
-  useEffect(() => { if (upOpen) document.title = "문서 불러오기 · TradePilot"; else if (scr === "home") document.title = "TradePilot · AI 무역 서류 비서"; }, [upOpen, scr]);
+  useEffect(() => { if (upOpen) document.title = "문서 불러오기 · TradePilot"; else if (scr === "home") document.title = "TradePilot · AI 무역 문서 비서"; }, [upOpen, scr]);
   /* 팝업: Esc로 닫고, 뒤 화면은 스크롤하지 않는다 */
   useEffect(() => {
     if (!upOpen) return;
@@ -139,9 +139,9 @@ export default function App() {
           const jid = job.id;
           findSaved(jid).then((id) => {
             if (jobRef.current !== jid) return;
-            if (id) { setSaved({ id, checks: {}, page: null }); toast("시연 문서라 문서 보관함에 저장했어요"); }
-            else toast("시연 문서가 아니라서 문서 보관함에 저장하지 않았어요");
-          }).catch(() => { if (jobRef.current === jid) toast("문서 보관함에 저장하지 못했어요. 결과는 그대로 볼 수 있어요."); });
+            if (id) { setSaved({ id, checks: {}, page: null }); toast("시연 문서라 무역 문서 보관함에 저장했어요"); }
+            else toast("시연 문서가 아니라서 무역 문서 보관함에 저장하지 않았어요");
+          }).catch(() => { if (jobRef.current === jid) toast("무역 문서 보관함에 저장하지 못했어요. 결과는 그대로 볼 수 있어요."); });
           setTimeout(() => { if (!stop) setScr("result"); }, 700);
           return;
         }
@@ -195,7 +195,7 @@ export default function App() {
     onScenario: (k) => leave(() => { if (scr !== "result") setBackTo(scr === "archive" ? "archive" : "home"); setJob(null); setFile(null); setSaved(null); setScn(k); setView(fromResult(MOCKS[k], { today })); setScr("result"); }),
     onError: (k) => leave(() => { setErr({ kind: k, code: "DEMO", detail: "관리자 콘솔 미리보기", pages: 3 }); setScr("err"); }),
     onHealth: (h) => { setHealthForce(h); if (!upOpen) openUpload(); },
-    onClear: async () => { if (!window.confirm("문서 보관함을 모두 비울까요?\n되돌릴 수 없어요.")) return; await clearArchive(); toast("문서 보관함을 비웠어요"); }
+    onClear: async () => { if (!window.confirm("무역 문서 보관함을 모두 비울까요?\n되돌릴 수 없어요.")) return; await clearArchive(); toast("무역 문서 보관함을 비웠어요"); }
   };
   const onCheck = (key, on) => { if (saved?.id) setChecked(saved.id, key.replace(/^c/, ""), on); };
 
@@ -206,7 +206,7 @@ export default function App() {
         <div className={"app" + (scr === "home" ? " no-bar" : "") + (arLook === "2" ? " look2" : "")}>
           {scr !== "home" && <header className="app-bar">
             <Brand onClick={() => leave(goHome)} />
-            {scr === "result" && <button className="btn btn-ghost btn-sm bar-back" onClick={goBack} aria-label="뒤로 가기" title={backTo === "archive" ? "문서 보관함으로 돌아가요" : "처음 화면으로 돌아가요"}>
+            {scr === "result" && <button className="btn btn-ghost btn-sm bar-back" onClick={goBack} aria-label="뒤로 가기" title={backTo === "archive" ? "무역 문서 보관함으로 돌아가요" : "처음 화면으로 돌아가요"}>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13 8H3.5M7.5 4l-4 4 4 4" /></svg>
             </button>}
             <div className="bar-doc">{scr === "result" && view && <>
@@ -216,7 +216,7 @@ export default function App() {
               <button className="btn btn-ghost btn-sm" aria-current={upOpen ? "page" : undefined} onClick={openUpload} title="새 문서를 올려 분석해요"><Ic n="upload" /><span>문서 불러오기</span></button>
               <button className="btn btn-ghost btn-sm" aria-current={scr === "archive" && !upOpen ? "page" : undefined} onClick={() => goArchive()} title="분석한 문서와 남은 할 일을 봐요">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><rect x="2" y="3" width="12" height="3.2" rx="1" /><path d="M3 6.2v6.3a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6.2" /><path d="M6.5 9h3" strokeLinecap="round" /></svg>
-                <span>문서 보관함</span>{openN > 0 && <span className="bar-n" aria-label={`남은 할 일 ${openN}개`}>{openN}</span>}</button>
+                <span>무역 문서 보관함</span>{openN > 0 && <span className="bar-n" aria-label={`남은 할 일 ${openN}개`}>{openN}</span>}</button>
               <button className="btn btn-ghost btn-sm bd-print" onClick={() => window.print()} disabled={scr !== "result"} title={scr === "result" ? "인쇄하거나 PDF로 저장" : "결과 화면에서 쓸 수 있어요"}><Ic n="print" /><span>인쇄·PDF</span></button>
             </nav>
             <button className="btn btn-text btn-sm bar-help" data-help aria-label="도움말" title="도움말"><Ic n="help" /></button>
