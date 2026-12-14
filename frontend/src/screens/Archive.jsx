@@ -131,7 +131,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
   return (
     <div className={root}>
       <div className="ar-head">
-        <div><h2>무역 문서 보관함</h2><p className="ar-sub">분석한 문서 {rows.length}건 · 남은 할 일 {openTodos.length}개 <span className="ar-local" title="시연 문서만 사내 서버 보관함에 저장돼요. 실제 회사 문서는 저장하지 않아요">시연 문서만 · 사내 서버 보관함</span>
+        <div><h2>무역 문서 보관함</h2><p className="ar-sub">분석한 문서 {rows.length}건 · 남은 할 일 {openTodos.length}개
           <button className="btn btn-text btn-sm ar-clear" onClick={clearAll}><Ic n="trash" />보관함 비우기</button></p></div>
         <label className="ar-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={mode === "docs" || mode === "ddone" ? "파일 이름 · 번호 · 거래처 검색" : "할 일 · 파일 이름 검색"} aria-label="검색" /></label>
