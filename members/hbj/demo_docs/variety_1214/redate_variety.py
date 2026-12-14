@@ -1,14 +1,14 @@
-"""variety_1214 PDF 43건의 날짜를 오늘(2026-12-14) 기준으로 옮긴 사본 만들기.
+"""variety_1214 PDF 43건의 날짜를 기준일(기본 발표일 2026-12-17) 기준으로 옮긴 사본 만들기.
 문서 안의 모든 날짜를 같은 일수만큼 옮겨 날짜 사이 간격(Net 30 등)은 그대로 둔다.
 주 기한(송장 결제 기한·발주서 납기)이 오늘 기준으로 여러 상태(지남·오늘·임박·여유)가 되게 고른다.
-사용: python redate_variety.py <원본폴더> <meta_1214.json> <출력폴더>"""
+사용: python redate_variety.py <원본폴더> <meta_1214.json> <출력폴더> [기준일 YYYY-MM-DD] [기한 목록 쉼표]"""
 import sys, re, json, os, random, datetime as dt
 from pathlib import Path
 import pymupdf, matplotlib
 
 SRC, META, OUT = Path(sys.argv[1]), json.load(open(sys.argv[2], encoding="utf-8")), Path(sys.argv[3])
 OUT.mkdir(parents=True, exist_ok=True)
-TODAY = dt.date(2026, 12, 14)
+TODAY = dt.date.fromisoformat(sys.argv[4]) if len(sys.argv) > 4 else dt.date(2026, 12, 17)  # 12-14에 처음 만들 때는 12-14
 MPL = Path(matplotlib.__file__).parent / "mpl-data/fonts/ttf"
 WIN = Path("C:/Windows/Fonts")
 FONTS = {  # 문서 글꼴 → 같은(DejaVu) 또는 폭이 같은(Liberation Sans ≈ Arial) 글꼴
@@ -59,7 +59,7 @@ def parse(m, mdy, doc_style):
 
 
 # 주 기한이 오늘 기준 며칠 뒤가 될지 (음수 = 지남). 골고루 돌린다
-TARGETS = [-6, 0, 2, 4, 7, 10, 14, 21, 30, -2, 1, 5, 45, 3, 9, -12, 18, 6, 12, 25, -1]
+TARGETS = [int(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 else [-6, 0, 2, 4, 7, 10, 14, 21, 30, -2, 1, 5, 45, 3, 9, -12, 18, 6, 12, 25, -1]
 random.seed(20261214)
 rows, ti = [], 0
 for pdf in sorted(SRC.glob("*.pdf")):
