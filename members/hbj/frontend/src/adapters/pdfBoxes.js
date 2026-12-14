@@ -3,11 +3,12 @@
  * 백엔드 결과에는 칸 좌표(bbox)가 없다. 그래서 사용자가 올린 PDF를 브라우저에서 pdf.js로 열어
  * 글자 위치를 읽고, 추출 JSON의 영문 값(번호·날짜·금액·이름 …)을 그 글자에서 찾아 상자를 만든다.
  * - 상자 좌표는 페이지 크기에 대한 비율(0~1). 백엔드 /page 이미지는 1쪽 전체를 그린 것이라 그대로 겹친다.
- * - 글자 층이 없는 PDF·사진·스캔(hbj 12-09 시험): 원문 그림(/page)을 OCR 서버(POST /ocr)에 보내 글자 위치를 받는다.
- *   OCR 서버는 지금 이 PC 시험용(members/hbj/ocr_test/ocr_server.py). 서비스에 넣으면 백엔드가 맡는다. OCR 이 없으면 → null.
+ * - 글자 층이 없는 PDF·사진·스캔: 원문 그림(/page)을 백엔드 글자 인식(POST /api/ocr, RapidOCR CPU)에 보내 글자 위치를 받는다.
+ *   (12-09, 시험 기록 members/hbj/ocr_test) 글자 인식이 없는 환경(mock 등)이면 → null.
  * - OCR 은 띄어쓰기를 자주 빼먹어서('07Dec2026') 띄어쓰기를 빼고 비교한다. 전자 PDF 도 같은 규칙.
  * - 값이 문서에 다른 모양으로 적혀 있으면(날짜 형식 등) 몇 가지 흔한 모양만 시도한다. 못 찾은 칸은 표시하지 않는다.
  */
+import { BASE } from "../api/client.js";
 const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MONTH = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const norm = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
@@ -98,7 +99,7 @@ async function ocrLines(pageSrc) {
   if (!pageSrc) return null;
   const img = await fetch(pageSrc).then((r) => (r.ok ? r.blob() : null));
   if (!img) return null;
-  const res = await fetch("/ocr", { method: "POST", body: img });
+  const res = await fetch(`${BASE}/ocr`, { method: "POST", body: img });
   if (!res.ok) return null;
   const { items } = await res.json();
   if (!items?.length) return null;
