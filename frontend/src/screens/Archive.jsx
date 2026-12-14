@@ -1,5 +1,5 @@
 /* S5 문서 보관함 (hbj 12.04) — 설계: members/hbj/ux/문서보관함_설계.md
- * 네 보기 (12-14): 문서(남은 할 일이 있는 문서) | 완료한 문서(할 일을 모두 마친 문서) | 남은 할 일 | 완료한 일. 체크하면 바로 저장.
+ * 두 보기 (12-14): 문서 [할 일 남은 문서 | 완료한 문서] · 남은 할 일 [남은 할 일 | 완료한 일]. 위 탭은 둘, 아래 단계에서 고른다. 체크하면 바로 저장.
  * 문서 줄 아이콘은 종류별: 송장은 영수증+INV, 발주서는 클립보드+PO.
  */
 import { useEffect, useMemo, useState } from "react";
@@ -24,6 +24,11 @@ function Pager({ cur, pages, onGo, label }) {
       <button onClick={() => onGo(1)} disabled={cur === pages - 1} aria-label="다음 쪽"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m6 3.5 4.5 4.5L6 12.5" /></svg></button>
     </span>
   );
+}
+/* 탭 아래 단계: [할 일 남은 문서 | 완료한 문서], [남은 할 일 | 완료한 일] */
+function SubSeg({ cur, set, opts, label }) {
+  return <span className="seg ar-sub" role="group" aria-label={label}>{opts.map(([id, l, n]) =>
+    <button key={id} aria-pressed={cur === id} onClick={() => set(id)}>{l}<b>{n}</b></button>)}</span>;
 }
 const bucketOf = (t) => (t.docErr.length ? "err" : t.dday == null ? "none" : t.dday < 0 ? "late" : t.dday <= 7 ? "soon" : "later");
 
@@ -142,15 +147,15 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
       </div>
 
       <nav className="rnav ar-nav" role="tablist" aria-label="보관함 보기">
-        {[["docs", "문서", openRows.length], ["ddone", "완료한 문서", doneRows.length], ["tasks", "남은 할 일", openTodos.length], ["tdone", "완료한 일", doneTodos.length]].map(([id, name, n]) => (
-          <button key={id} role="tab" aria-selected={mode === id} onClick={() => setMode(id)}>{name}<span className="n">{n}</span></button>))}
+        {[["docs", "문서", rows.length, ["docs", "ddone"]], ["tasks", "남은 할 일", openTodos.length, ["tasks", "tdone"]]].map(([id, name, n, ids]) => (
+          <button key={id} role="tab" aria-selected={ids.includes(mode)} onClick={() => setMode(id)}>{name}<span className="n">{n}</span></button>))}
       </nav>
 
       {mode === "docs" || mode === "ddone" ? (
         <section className="card ar-list">
           <div className="ar-tools">
-            <span className="ar-filter">{mode === "ddone" ? <>할 일을 모두 마친 문서 <b>{list.length}</b>건</> : flt === "all" ? <>할 일이 남은 문서 <b>{list.length}</b>건</>
-              : <><span className="pill pill-accent">{FLT[flt][0]}</span><b>{list.length}</b>건<button className="btn btn-text btn-sm" onClick={() => setFlt("all")}>전체 보기</button></>}</span>
+            <span className="ar-filter"><SubSeg label="문서 나누기" cur={mode} set={setMode} opts={[["docs", "할 일 남은 문서", openRows.length], ["ddone", "완료한 문서", doneRows.length]]} />
+              {mode === "docs" && flt !== "all" && <><span className="pill pill-accent">{FLT[flt][0]}</span><b>{list.length}</b>건<button className="btn btn-text btn-sm" onClick={() => setFlt("all")}>전체 보기</button></>}</span>
             <span className="ar-tr">
               <span className="seg">{[["recent", "최근 분석순"], ["due", "기한 가까운순"]].map(([s, l]) => <button key={s} aria-pressed={sort === s} onClick={() => setSort(s)}>{l}</button>)}</span>
               <Pager cur={dCur} pages={dPages} label="문서 목록 쪽 넘기기" onGo={(d) => setDpg(Math.max(0, Math.min(dPages - 1, dCur + d)))} />
@@ -182,6 +187,7 @@ export default function Archive({ today, onOpen, onUpload, initFlt, look = "2" }
         </section>
       ) : (
         <section className="card ar-list" id="sec-todo">
+          <div className="ar-tools"><SubSeg label="할 일 나누기" cur={mode} set={setMode} opts={[["tasks", "남은 할 일", openTodos.length], ["tdone", "완료한 일", doneTodos.length]]} /></div>
           {tasks.length ? (mode === "tdone" ? [["done", "완료한 일"]] : BUCKETS).map(([b, name]) => {
             const all = mode === "tdone" ? tasks : tasks.filter((t) => bucketOf(t) === b);
             if (!all.length) return null;
