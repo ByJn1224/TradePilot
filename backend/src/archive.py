@@ -36,10 +36,8 @@ DEMO_SHA256 = {
     "a4bbf2d3f392b2670e332067a461730a91f0f4a355e31d10a5d7f7a703556aaf": "PO-GBR-26-0457_사진.jpg",
     "9b6251b45f2fec5093932a4254706cde5a4c40651184cb70c51887e7f3b8aed6": "PO-GBR-26-0457_스캔.jpg",
     # 회사가 다양한 시연 문서 16건 (12-14 hbj, company_docs_v2_en에서 회사마다 1건, 날짜를 2026-12 기준으로 옮김. members/hbj/demo_docs/variety_1214)
-    "6d12f2fd76d7ebb1eca6e8639ea7f9a9066fc72e2beec894e908383d9c16deb1": "INV_boreal-wholesale-ltd_978b57.pdf",
     "28fc9013f58642e052ddba5fce6f66fbc45df974bba9086a1d1d272ec8b2db0c": "INV_cobalt-wholesale-ltd_998ca4.pdf",
     "c9256a28e6388126653b038f1534ae5a813658b7b7a78ee35492a6070c3514de": "INV_granite-merchants-llc_3ad286.pdf",
-    "9fd53170fc6e9abc13b380e560a36e825234be85b3728fb41e8b4c40aafec631": "INV_iris-distribution-inc_323706.pdf",
     "53c0bfc8e0b75574d27583577979efec7cffe7fdfe2429440b0d6fa0b10014ba": "INV_quarry-foods-plc_41bb07.pdf",
     "df9ea3a9a9529927422912bbf2ece76504c932d4e204b0d80a8a156253b6c9fc": "INV_atlas-cycles-plc_4d949c.pdf",
     "fc677234a728dc14fe91654cff56eecc8707f85c327f7ad1bf8666c603e5a334": "INV_harbor-velo-co_ca0d83.pdf",
@@ -52,6 +50,9 @@ DEMO_SHA256 = {
     "c679110cb9aa890e128f49a56c38e785e809a8193cc87d2289fd88eeb35eb6c8": "PO_delta-sports-co-ltd_c10df2.pdf",
     "8e3f26374152e9516c10389962e751d18b7bd70c6b35858a6b053bd4f372b571": "PO_iris-sports-corp_6e7b97.pdf",
     "4afb5b0abd0ad8263ab04e42c2674b8fc05b77ddc8aca06edee1e29b05b8085a": "PO_vantage-outdoor-corp_693bfc.pdf",
+    # 검산 오류 시연 2건 (12-14, 세율 경고가 잘못 뜨던 두 송장 대신. 같은 회사의 다른 송장에서 금액 하나를 틀리게 인쇄)
+    "5b2994d9f1341d4a5c7a6194585e670e5ff95fb76c62b1446d84606123d24410": "INV_boreal-wholesale-ltd_91d56a_총액오류.pdf",
+    "0be6175014b5f778ca9531808dca9dd0d99a1340834fd269ad6aa34d59fa7087": "INV_iris-distribution-inc_bd1079_수량오류.pdf",
 }
 
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
