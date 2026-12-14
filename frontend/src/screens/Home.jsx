@@ -23,6 +23,9 @@ const FEATURES = [
   ["clock", "할 일과 기한을 챙겨요", "결제·선적 기한까지 남은 날과 해야 할 일을 체크리스트로 남겨요.", "fx-todo"]
 ];
 
+/* 홈 '서류를 읽어요' 카드 효과: [원문 줄 길이, 칸 이름, 뽑은 값] (시연 송장 값) */
+const READ_FX = [["34%", "송장 번호", "INV-26-1204"], ["26%", "총액", "15,691.93 GBP"], ["30%", "결제 기한", "2027.01.03"]];
+
 function Hero({ onUpload, onArchive }) {
   return (
     <section className="home-hero">
@@ -95,7 +98,9 @@ function Features() {
         <div key={cls} className={"home-fc " + cls}>
           <span className="fi"><Ic n={ic} /></span><h3>{t}</h3><p>{d}</p>
           <div className="fx" aria-hidden="true">
-            {cls === "fx-read" && <><i style={{ width: "72%" }} /><i style={{ width: "54%" }} /><i style={{ width: "64%" }} /><span className="scan" /></>}
+            {/* 12-14: 레이저가 지나간 줄은 형광펜으로 칠하고, 그 줄에서 뽑은 칸 이름·값이 옆에 나온다 (분석 화면과 같은 흐름) */}
+            {cls === "fx-read" && <>{READ_FX.map(([w, k, val], i) => <span key={k} className={"rd rd" + i}><i style={{ width: w }} /><em><small>{k}</small>{val}</em></span>)}
+              <span className="scan" /><span className="rd-n"><Ic n="spark" />{READ_FX.length}칸 읽음</span></>}
             {cls === "fx-calc" && <><span className="row"><span>계산한 총액</span><b className="num">15,691.93</b></span><span className="row bad"><span>문서의 총액</span><b className="num">15,961.93</b></span></>}
             {cls === "fx-explain" && <span className="txt">결제 조건은 <u>30일 이내 지급(Net 30)</u>이에요.</span>}
             {cls === "fx-todo" && <><span className="row"><span className="cb on" />송금하기<span className="pill pill-warn">D-7</span></span><span className="row"><span className="cb" />입고 일정 잡기</span></>}

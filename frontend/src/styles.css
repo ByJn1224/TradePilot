@@ -1133,6 +1133,29 @@ button.brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .fx-read .fx i { display: block; height: 7px; border-radius: 4px; background: var(--sunken); }
 .fx-read .fx .scan { position: absolute; left: 0; right: 0; height: 26px; top: -26px; background: linear-gradient(180deg, transparent, rgba(99,102,241,.22)); border-bottom: 2px solid #6d73f5; animation: fxscan 2.6s ease-in-out infinite; }
 @keyframes fxscan { 0% { top: -26px; } 100% { top: 100%; } }
+
+/* 12-14 '서류를 읽어요' 효과: 레이저(위)는 그대로, 지나간 줄은 형광펜 → 뽑은 칸 이름·값 → 'n칸 읽음' (2.6초 주기, 레이저와 같은 박자) */
+.fx-read .fx { gap: 10px; padding-top: 24px; }
+.fx-read .rd { display: flex; align-items: center; gap: 8px; min-height: 18px; }
+.fx-read .fx .rd i { flex: none; height: 7px; border-radius: 4px; background: var(--sunken); }
+.fx-read .rd em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); border: 1px solid rgba(99,102,241,.22); opacity: 0; font-variant-numeric: tabular-nums; }
+.fx-read .rd em small { font-size: 10.5px; font-weight: 500; color: var(--ink-3); }
+.fx-read .rd-n { position: absolute; top: 6px; right: 10px; display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--accent); opacity: 0; animation: rdn 2.6s ease-in-out infinite; }
+.fx-read .rd-n svg { width: 11px; height: 11px; }
+.fx-read .rd0 i { animation: rdhl0 2.6s ease-in-out infinite; }
+.fx-read .rd0 em { animation: rdkv0 2.6s ease-in-out infinite; }
+.fx-read .rd1 i { animation: rdhl1 2.6s ease-in-out infinite; }
+.fx-read .rd1 em { animation: rdkv1 2.6s ease-in-out infinite; }
+.fx-read .rd2 i { animation: rdhl2 2.6s ease-in-out infinite; }
+.fx-read .rd2 em { animation: rdkv2 2.6s ease-in-out infinite; }
+@keyframes rdhl0 { 0%, 30% { background: var(--sunken); box-shadow: none; } 36%, 90% { background: rgba(99,102,241,.30); box-shadow: 0 0 0 3px rgba(99,102,241,.14); } 100% { background: var(--sunken); box-shadow: none; } }
+@keyframes rdkv0 { 0%, 32% { opacity: 0; transform: translateX(-8px); } 39%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes rdhl1 { 0%, 46% { background: var(--sunken); box-shadow: none; } 52%, 90% { background: rgba(99,102,241,.30); box-shadow: 0 0 0 3px rgba(99,102,241,.14); } 100% { background: var(--sunken); box-shadow: none; } }
+@keyframes rdkv1 { 0%, 48% { opacity: 0; transform: translateX(-8px); } 55%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes rdhl2 { 0%, 62% { background: var(--sunken); box-shadow: none; } 68%, 90% { background: rgba(99,102,241,.30); box-shadow: 0 0 0 3px rgba(99,102,241,.14); } 100% { background: var(--sunken); box-shadow: none; } }
+@keyframes rdkv2 { 0%, 64% { opacity: 0; transform: translateX(-8px); } 71%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes rdn { 0%, 72% { opacity: 0; transform: translateY(-3px); } 78%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx-read .fx .rd i { background: rgba(99,102,241,.30); } .fx-read .rd em, .fx-read .rd-n { opacity: 1; } }
 .fx .row { display: flex; align-items: center; gap: 7px; justify-content: space-between; color: var(--ink-2); }
 .fx .row b { font-weight: 700; color: var(--ink); }
 .fx .row.bad b { color: var(--danger); text-decoration: line-through; text-decoration-thickness: 1.5px; }
