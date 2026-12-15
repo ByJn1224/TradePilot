@@ -162,10 +162,13 @@ def row_y(i):
     return ROW_Y + i * (ROW_H + ROW_G)
 
 
+HEAD_PT = 13  # 상자 위 열 제목 글자 크기 (6·7·9번 같게)
+
+
 def col_head(s, x, w, label, name, lead=False):
     """열 제목. lead=True 면 앞에 작은 화살표(→)로 흐름만 한 번 보여 줌."""
     runs = ([("→  ", "A6A8A0", True)] if lead else []) + [(label, MUTED, True)]
-    nm(text(s, x, ROW_Y - 330000, w, 230000, "", 11, align="l", runs=runs), name)
+    nm(text(s, x, ROW_Y - 360000, w, 260000, "", HEAD_PT, align="l", runs=runs), name)
 
 
 def prob_cell(s, i):
@@ -288,7 +291,7 @@ def slide9(s):
             ("n8n 인보이스 템플릿", "메일 첨부 필드 자동 추출", "직접 구성 필요 · 무역 해설 없음")]
     top, bot = 1820000, 5750000
     lw = 3500000
-    text(s, X0, top - 330000, lw, 230000, "기존 서비스", 11, MUTED, True, "l")
+    text(s, X0, top - 360000, lw, 260000, "기존 서비스", HEAD_PT, MUTED, True, "l")
     ch, cg = 1180000, (bot - top - 3 * 1180000) // 2
     for i, (name, offer, gap) in enumerate(comp):
         y = top + i * (ch + cg)
@@ -306,7 +309,7 @@ def slide9(s):
     sw = X0 + WALL - sx
     feats = [("무역 문서 특화 VLM", "5,000건 학습 Qwen2.5-VL"), ("코드 기반 금액 검산", "품목·세금·총액 재계산"),
              ("용어집 고정 번역", "용어는 용어집대로 · 숫자는 원문대로"), ("사내 단독 서버 운영", "외부 API 없이 사내 GPU")]
-    text(s, sx, top - 330000, sw, 230000, "TradePilot만의 강점", 11, MUTED, True, "l")
+    text(s, sx, top - 360000, sw, 260000, "TradePilot만의 강점", HEAD_PT, MUTED, True, "l")
     fh, fg_ = 860000, (bot - top - 4 * 860000) // 3
     for i, (title, desc) in enumerate(feats):
         y = top + i * (fh + fg_)
