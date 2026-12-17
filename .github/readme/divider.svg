@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 8" width="1200" height="8" preserveAspectRatio="none">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0.000" stop-color="#3F5AD9"/><stop offset="0.167" stop-color="#7C5CFF"/><stop offset="0.333" stop-color="#EC4899"/><stop offset="0.500" stop-color="#F59E0B"/><stop offset="0.667" stop-color="#10B981"/><stop offset="0.833" stop-color="#0EA5E9"/><stop offset="1.000" stop-color="#3F5AD9"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 0" dur="8s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="g2" x1="0" x2="1"><stop offset="0.000" stop-color="#3F5AD9"/><stop offset="0.167" stop-color="#7C5CFF"/><stop offset="0.333" stop-color="#EC4899"/><stop offset="0.500" stop-color="#F59E0B"/><stop offset="0.667" stop-color="#10B981"/><stop offset="0.833" stop-color="#0EA5E9"/><stop offset="1.000" stop-color="#3F5AD9"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;0 0" dur="8s" repeatCount="indefinite"/></linearGradient></defs>
+<rect width="1200" height="8" rx="4" fill="url(#g)"/><rect width="1200" height="8" rx="4" fill="url(#g2)" opacity="0.5"/>
+<rect x="-200" width="160" height="8" fill="#FFFFFF" opacity="0.55"><animate attributeName="x" values="-200;1240" dur="3.5s" repeatCount="indefinite"/></rect>
+</svg>

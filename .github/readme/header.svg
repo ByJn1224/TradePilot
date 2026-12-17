@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="TradePilot - VLM·LLM 기반 무역문서 분석 및 지능형 업무지원 서비스">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E2A5E"/>
+      <stop offset="0.55" stop-color="#3F5AD9"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;25 .5 .5;0 .5 .5" dur="12s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="45"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0B1235" flood-opacity="0.35"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.06"/></pattern>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.9"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="360" rx="24"/></clipPath>
+    <clipPath id="card"><rect x="0" y="0" width="190" height="250" rx="12"/></clipPath>
+    <style>
+      .t{font-family:'Pretendard','Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
+      .float{animation:float 5s ease-in-out infinite}
+      .float2{animation:float 6s ease-in-out infinite;animation-delay:-2s}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+      .pill{animation:pop 6s ease-in-out infinite;opacity:0}
+      .p1{animation-delay:0s}.p2{animation-delay:.35s}.p3{animation-delay:.7s}
+      @keyframes pop{0%{opacity:0;transform:translateY(8px)}8%,90%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+      .dash{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+      @keyframes dash{to{stroke-dashoffset:-28}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#grid)"/>
+
+  <!-- 떠다니는 빛 -->
+  <g clip-path="url(#frame)"><g filter="url(#blur)" opacity="0.55">
+    <circle r="110" fill="#14B8A6"><animate attributeName="cx" values="120;260;120" dur="14s" repeatCount="indefinite"/><animate attributeName="cy" values="320;260;320" dur="14s" repeatCount="indefinite"/></circle>
+    <circle r="120" fill="#EC4899" opacity="0.7"><animate attributeName="cx" values="1080;960;1080" dur="16s" repeatCount="indefinite"/><animate attributeName="cy" values="40;110;40" dur="16s" repeatCount="indefinite"/></circle>
+    <circle r="90" fill="#F59E0B" opacity="0.5"><animate attributeName="cx" values="640;700;640" dur="11s" repeatCount="indefinite"/><animate attributeName="cy" values="380;330;380" dur="11s" repeatCount="indefinite"/></circle>
+  </g></g>
+
+  <!-- 왼쪽 글자 -->
+  <g class="t">
+    <rect x="70" y="52" width="292" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.3"/>
+    <circle cx="90" cy="68" r="5" fill="#34D399"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <text x="104" y="73" font-size="14" font-weight="600" fill="#FFFFFF">Team Eye2Text · AI캠퍼스 프로젝트</text>
+
+    <text x="68" y="160" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="-1">TradePilot</text>
+    <text x="72" y="204" font-size="23" font-weight="600" fill="#FFFFFF" fill-opacity="0.95">VLM·LLM 기반 무역문서 분석 및 지능형 업무지원 서비스</text>
+    <text x="72" y="236" font-size="14.5" fill="#E0E7FF" fill-opacity="0.85">On-premise AI that turns English invoices &amp; POs into plain-Korean explanations and checklists</text>
+
+    <g class="pill p1"><rect x="72" y="266" width="150" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16" stroke="#93C5FD" stroke-opacity="0.6"/><text x="147" y="291" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">📄 인보이스 · PO</text></g>
+    <g class="pill p2"><rect x="234" y="266" width="160" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16" stroke="#FCD34D" stroke-opacity="0.6"/><text x="314" y="291" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">🧮 금액 자동 검산</text></g>
+    <g class="pill p3"><rect x="406" y="266" width="176" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16" stroke="#6EE7B7" stroke-opacity="0.6"/><text x="494" y="291" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">✅ 할 일 체크리스트</text></g>
+  </g>
+
+  <!-- 오른쪽: 문서를 읽고 해설로 바꾸는 그림 -->
+  <g class="float">
+    <g transform="translate(740 55)" filter="url(#shadow)">
+      <rect width="190" height="250" rx="12" fill="#FFFFFF"/>
+      <g clip-path="url(#card)" class="t">
+        <rect width="190" height="40" fill="#EEF2FF"/>
+        <text x="16" y="26" font-size="15" font-weight="800" fill="#1E2A5E" letter-spacing="1">INVOICE</text>
+        <rect x="130" y="16" width="44" height="10" rx="3" fill="#C7D2FE"/>
+        <g fill="#E2E8F0">
+          <rect x="16" y="58" width="90" height="8" rx="4"/><rect x="16" y="74" width="120" height="8" rx="4"/>
+          <rect x="16" y="104" width="158" height="8" rx="4"/><rect x="16" y="120" width="158" height="8" rx="4"/><rect x="16" y="136" width="158" height="8" rx="4"/>
+          <rect x="16" y="166" width="70" height="8" rx="4"/><rect x="16" y="198" width="100" height="8" rx="4"/>
+        </g>
+        <rect x="110" y="190" width="64" height="22" rx="5" fill="#1E2A5E"/>
+        <text x="142" y="205" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">TOTAL</text>
+        <!-- 필드 강조 박스 -->
+        <g fill="none" stroke-width="2.5">
+          <rect x="11" y="52" width="130" height="36" rx="6" stroke="#3F5AD9" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.15;.2;.92;1" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="11" y="98" width="168" height="52" rx="6" stroke="#F59E0B" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.27;.32;.92;1" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="11" y="160" width="80" height="20" rx="6" stroke="#10B981" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.39;.44;.92;1" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="105" y="185" width="74" height="32" rx="7" stroke="#EC4899" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.51;.56;.92;1" dur="6s" repeatCount="indefinite"/></rect>
+        </g>
+        <!-- 스캔 빛 -->
+        <rect x="0" y="-60" width="190" height="60" fill="url(#beam)">
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 310;0 310" keyTimes="0;.55;1" dur="6s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+    </g>
+  </g>
+
+  <path d="M944 180 C 965 180, 965 180, 985 180" stroke="#FFFFFF" stroke-width="3" fill="none" class="dash" stroke-linecap="round"/>
+  <path d="M980 172 L990 180 L980 188" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g class="float2">
+    <g transform="translate(998 85)" filter="url(#shadow)" class="t">
+      <rect width="170" height="190" rx="14" fill="#FFFFFF"/>
+      <rect width="170" height="38" rx="14" fill="#10B981"/>
+      <rect y="24" width="170" height="14" fill="#10B981"/>
+      <text x="16" y="25" font-size="14" font-weight="700" fill="#FFFFFF">📝 한글 해설</text>
+      <g fill="#E2E8F0"><rect x="16" y="52" width="138" height="7" rx="3.5"/><rect x="16" y="66" width="110" height="7" rx="3.5"/></g>
+      <g font-size="12" font-weight="600" fill="#1E2A5E">
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.66;.92;1" dur="6s" repeatCount="indefinite"/>
+          <circle cx="24" cy="100" r="8" fill="#3F5AD9"/><path d="M20 100 l3 3 l5 -6" stroke="#FFF" stroke-width="2" fill="none"/><text x="40" y="104">송금하기 · 01.03까지</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.70;.74;.92;1" dur="6s" repeatCount="indefinite"/>
+          <circle cx="24" cy="128" r="8" fill="#F59E0B"/><path d="M20 128 l3 3 l5 -6" stroke="#FFF" stroke-width="2" fill="none"/><text x="40" y="132">입고 일정 잡기</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.78;.82;.92;1" dur="6s" repeatCount="indefinite"/>
+          <circle cx="24" cy="156" r="8" fill="#EC4899"/><path d="M20 156 l3 3 l5 -6" stroke="#FFF" stroke-width="2" fill="none"/><text x="40" y="160">품목 · 수량 대조</text></g>
+      </g>
+    </g>
+  </g>
+</svg>
